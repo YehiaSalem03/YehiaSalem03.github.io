@@ -146,6 +146,7 @@ h3{font-size:20px;letter-spacing:-.01em}
     <div class="pipe-head">
       <h2>Inside the RCM platform</h2>
       <div class="stats">
+        <div><b style="color:var(--brick)">80%+</b><span>faster claim batches</span></div>
         <div><b>100K+</b><span>records audited a day</span></div>
         <div><b>200+</b><span>API endpoints</span></div>
         <a href="rcm-batch-speedup.html">Read the full case study →</a>
@@ -649,7 +650,7 @@ function frame(now){
   const done=t>=1;
   clock.textContent=done?(mode==="before"?"10:00+":"< 1:30"):fmt(t*tot);
   clock.style.color=mode==="before"?"var(--brick)":"var(--ok)";
-  clockLbl.textContent=done?(mode==="before"?"per batch, before":"per batch, after: about 7× faster"):"analysing one claim batch…";
+  clockLbl.textContent=done?(mode==="before"?"per batch, before":"per batch, after: 80%+ faster"):"analysing one claim batch…";
 }
 function loop(now){frame(now);requestAnimationFrame(loop);}
 segBtns.forEach(x=>x.addEventListener("click",()=>{auto=false;phase="run";t0=performance.now();setMode(x.dataset.m);}));

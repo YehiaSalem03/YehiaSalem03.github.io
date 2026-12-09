@@ -428,7 +428,7 @@ details.tm summary:focus-visible{outline:3px solid var(--brick);outline-offset:3
 <section class="band projsec" id="projects"><div class="wrap">
   <div class="sec-head">
     <h2>Projects</h2>
-    <p class="muted">One heading to production soon, and one I'm building in public right now.</p>
+    <p class="muted">One heading to production soon, and one open-source app you can already run while I keep improving it.</p>
   </div>
   <div class="projs">
     <article class="proj">
@@ -462,17 +462,34 @@ details.tm summary:focus-visible{outline:3px solid var(--brick);outline-offset:3
       <div class="links"><a class="btn solid" href="https://www.youtube.com/watch?v=oTR_8oKT8d4" target="_blank" rel="noopener">Watch demo</a><a class="btn" href="https://drive.google.com/file/d/1dH4U6bxg0MlP3mvRUM86GXOVbX0tQYRx/view?usp=drivesdk" target="_blank" rel="noopener">Technical documentation</a></div>
     </article>
     <article class="proj">
-      <span class="status">Building now</span>
-      <h3>Football scouting app</h3>
-      <p>An open-source scouting and analytics web app for club analysts: search players, compare profiles and ask questions about matches.</p>
-      <div class="flow"><span>StatsBomb + Understat</span><b>→</b><span>xG model</span><b>→</b><span>NestJS API</span><b>→</b><span>Next.js app</span></div>
+      <span class="status">Open source</span>
+      <h3 id="p-scoutlens">ScoutLens</h3>
+      <p>A football scouting web app on StatsBomb open data (Premier League 2015/16). It searches and compares players, reads a team through expected points, builds a shortlist and printable report, replays a match live, and has an AI assistant that can't invent a number.</p>
+      <div class="flow"><span>StatsBomb JSON</span><b>→</b><span>Parquet + DuckDB</span><b>→</b><span>xG model and roles</span><b>→</b><span>NestJS API</span><b>→</b><span>Next.js app</span></div>
       <ul>
-        <li>Expected-goals model trained in Python.</li>
-        <li>LLM analyst on Groq's free tier, so the whole thing costs nothing to run.</li>
-        <li>Built in the open, from data model to deployed app.</li>
+        <li>Built a full-stack TypeScript monorepo: a NestJS API over a read-only DuckDB, a Next.js front end, and a typed API client generated from one zod/OpenAPI schema. CI fails if the client and schema drift.</li>
+        <li>Kept heavy endpoints at p97.5 under 50 ms cold and 7–10 ms warm with a data-version LRU cache; streamed live match replays over SSE; Lighthouse accessibility 100.</li>
+        <li>Built an AI assistant that can't invent numbers: a fact registry, an 8-rule validator and a 56-question test suite that fails CI on any invented number.</li>
+        <li>Built the ETL pipeline that turns 380 matches (1.3M events) of raw JSON into Parquet and DuckDB, plus a Python xG model served in TypeScript with a parity test.</li>
       </ul>
-      <div class="tags"><span>NestJS</span><span>Next.js</span><span>Python</span><span>Open source</span></div>
-      <div class="links"><a class="btn" href="https://github.com/YehiaSalem03"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Follow on GitHub</a></div>
+      <div class="tags"><span>NestJS</span><span>Next.js</span><span>DuckDB</span><span>Python</span><span>Open source</span></div>
+      <details class="tm"><summary>Tell me more</summary><div class="tm-body">
+        <h4>What I built</h4>
+        <p>The whole app, end to end: the data pipeline, the xG model and player roles, the API, the web app, and the AI layer with its tests.</p>
+        <h4>Biggest contribution: an AI that can't make up numbers</h4>
+        <dl class="pwr">
+          <div><dt>Problem</dt><dd>A model asked about football stats will happily quote a figure that isn't in the data.</dd></div>
+          <div><dt>What I did</dt><dd>The model only sees facts with ids and answers in strict JSON with placeholders where numbers go. An 8-rule validator rejects unknown ids and bare numbers, and a second check compares every figure against what the model was shown. If either fails, the app falls back to a plain template.</dd></div>
+          <div><dt>Result</dt><dd>0% invented numbers across 56 test questions, and CI fails the build if that changes.</dd></div>
+        </dl>
+        <h4>Also</h4>
+        <ul>
+          <li>My own xG model: logistic regression against XGBoost, split by match. The simpler one won, at AUC 0.785 on 2,009 test shots against StatsBomb's 0.791.</li>
+          <li>Team expected points use an exact Poisson-binomial model, and player roles come from seeded k-means with k chosen by silhouette.</li>
+          <li>A build check confirms the real 2015/16 final table, with Leicester on 81 points.</li>
+        </ul>
+      </div></details>
+      <div class="links"><a class="btn solid" href="https://github.com/YehiaSalem03/ScoutLens" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>View on GitHub</a></div>
     </article>
   </div>
 </div></section>
@@ -511,7 +528,7 @@ td .pill{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border-radiu
   <div>
     <h2 style="margin-bottom:20px">How I got here</h2>
     <p>I started with hardware. I taught children electronics, Arduino and Python, and led the software sub-team of an underwater robot for the MATE ROV competition. That taught me to build things that have to work outside a demo, and to explain them simply.</p>
-    <p>A database internship at Xyris pulled me toward data, and I came back full-time to the AI team. Outside work I'm building a football scouting app in the open, which is also how I'm getting hands-on with NestJS and Next.js.</p>
+    <p>A database internship at Xyris pulled me toward data, and I came back full-time to the AI team. Outside work I built ScoutLens, an open-source football scouting app, which is also how I got hands-on with NestJS and Next.js.</p>
   </div>
   <dl class="facts">
     <div><dt>Degree</dt><dd>Bachelor of Engineering<br>in Computer &amp; Communication</dd></div>

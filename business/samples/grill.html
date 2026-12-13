@@ -52,7 +52,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 /* generic */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.chip{border:1.5px solid var(--line);background:#fff;color:inherit;border-radius:12px;padding:8px 14px;font:600 14.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;min-height:44px}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:inherit;border-radius:12px;padding:8px 14px;font:600 14.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;min-height:44px}
 .chip.on{background:var(--c);border-color:var(--c);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 label.f{display:block;font-weight:600;margin:16px 0 6px}
@@ -93,7 +93,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 :root{--c:#d4521a;--c2:#3a1506;--shade:rgba(30,10,2,.92);--tint:#fff6ee;--line:#f0dfd0}
 .hero{background-image:url(../img/h-grill.jpg)}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:18px 0 22px;scrollbar-width:none}
-.tabs .chip{white-space:nowrap}
+.tabs .chip{white-space:nowrap;flex:none;padding-inline:16px}
 .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .item[hidden]{display:none}
 .item{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
@@ -129,6 +129,22 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .st.ok{background:#e2f6ea;color:#17703f}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{border-radius:16px}
+.item:hover{transform:none}
+.item img{aspect-ratio:1/1}
+.item .b{padding:10px 10px 12px;gap:3px}
+.item h3{font-size:15px;line-height:1.3;margin:0}
+.item small{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .p{flex-wrap:wrap;justify-content:flex-start;gap:4px;font-size:16px;padding-top:8px}
+.item .p span{font-size:12px}
+.item .p .qty{margin-inline-start:auto;gap:4px}
+.qty button{width:32px;height:32px;font-size:18px}
+.qty output{min-width:14px;font-size:14px}
+.hot{margin:8px;font-size:11px;padding:2px 8px}
+.tabs{margin:14px 0 16px}
+}
 </style>
 </head>
 <body>

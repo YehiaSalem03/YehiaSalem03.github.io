@@ -45,17 +45,18 @@ p{margin:0 0 1em}a{color:inherit}
 .note{font-size:13.5px;opacity:.8}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sea2) 92%,transparent);backdrop-filter:blur(10px);color:#fff;padding-inline:max(5vw,16px)}
-nav .in{display:flex;align-items:center;gap:10px;min-height:66px}
+nav .in{display:flex;align-items:center;gap:10px;min-height:62px}
 .logo{display:flex;align-items:center;gap:10px;font:800 19px Alexandria,sans-serif;text-decoration:none;margin-inline-end:auto}
-.mark{width:42px;height:42px;border-radius:11px;display:block;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.3)}
+.mark{width:38px;height:38px;border-radius:10px;display:block;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.3);margin:2px}
 .logo .nm{display:flex;flex-direction:column;gap:2px;line-height:1.15}
-.logo .nm b{font:800 18px Alexandria,sans-serif}
-.logo .nm small{font-family:inherit;font-weight:500;font-size:13px;color:rgba(255,255,255,.68);white-space:nowrap}
-@media(max-width:380px){.logo .nm small{font-size:11.5px}.logo .nm b{font-size:16px}}
+.logo .nm b{font:800 16.5px Alexandria,sans-serif}
+.logo .nm small{font-family:inherit;font-weight:500;font-size:12px;color:rgba(255,255,255,.68);white-space:nowrap}
+@media(max-width:860px){.mark{width:32px;height:32px;border-radius:8px}.logo{gap:8px}.logo .nm b{font-size:15px}.logo .nm small{font-size:11px}#lang{min-height:36px;min-width:44px;font-size:14px}}
+@media(max-width:380px){.logo .nm b{font-size:14px}.logo .nm small{font-size:10.5px}}
 .links{display:flex;gap:22px;margin-inline-end:12px}
 .links a{text-decoration:none;opacity:.85;font-weight:500}
 .links a:hover{opacity:1}
-@media(max-width:860px){nav .in{flex-wrap:wrap;padding-bottom:10px}nav .in::after{content:"";order:2;flex-basis:100%;height:0}#lang{order:1}.links{order:3;gap:16px;margin-inline-end:auto;font-size:14.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.links::-webkit-scrollbar{display:none}nav .btn{order:4;min-height:38px;padding:0 14px;font-size:14px}html{scroll-padding-top:120px}}
+@media(max-width:860px){nav .in{flex-wrap:wrap;min-height:0;padding:8px 0;row-gap:6px}nav .in::after{content:"";order:2;flex-basis:100%;height:0}#lang{order:1}.links{order:3;gap:16px;margin-inline-end:auto;font-size:14.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.links::-webkit-scrollbar{display:none}nav .btn{order:4;min-height:36px;padding:0 14px;font-size:14px}html{scroll-padding-top:100px}}
 @media(max-width:380px){.links{gap:12px;font-size:13.5px}nav .btn{padding:0 11px;font-size:13.5px}}
 #lang{min-height:44px;min-width:52px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:none;color:#fff;font:700 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 nav .btn{min-height:44px;padding:0 18px;font-size:15px}
@@ -550,11 +551,11 @@ footer .dev a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 {
   const sc=document.getElementById('sc'),st=document.getElementById('stage'),ph=document.getElementById('phone');
   const chat=document.getElementById('chat'),cards=[...sc.querySelectorAll('.mc')],go=document.getElementById('pgo'),ptot=document.getElementById('ptot'),tap=document.getElementById('tap');
-  let AC=null;
+  let AC=null,inView=false;
   const unlock=()=>{try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}if(AC.state==='suspended')AC.resume()}catch(e){}};
   ['pointerdown','touchstart','keydown'].forEach(t=>document.addEventListener(t,unlock,{passive:true}));
   function ringSound(){
-    if(!AC||AC.state!=='running'||document.hidden)return;
+    if(!AC||AC.state!=='running'||document.hidden||!inView)return;
     try{const t0=AC.currentTime+.02,g=AC.createGain(),V=.045;g.gain.setValueAtTime(0,t0);g.connect(AC.destination);
       const os=[880,1175].map(f=>{const o=AC.createOscillator();o.type='sine';o.frequency.value=f;o.connect(g);o.start(t0);o.stop(t0+1);return o});
       [0,.5].forEach(b=>{for(let k=0;k<7;k++){const a=t0+b+k*.05;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(V,a+.01);g.gain.linearRampToValueAtTime(0,a+.045)}});
@@ -611,7 +612,7 @@ footer .dev a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     lmc.textContent=c===2?'مكالمتين ملحقتش ترد عليهم':c===1?'مكالمة ملحقتش ترد عليها':'مكالمات ملحقتش ترد عليها'}
   if(window.MutationObserver)[mt,mm,mc].forEach(x=>new MutationObserver(lab).observe(x,{childList:true,characterData:true,subtree:true}));
   seed();resetB();lab();
-  if('IntersectionObserver' in window){new IntersectionObserver((en,ob)=>{if(en.some(x=>x.isIntersecting)&&!seen){seen=true;ob.disconnect();story()}},{threshold:.3}).observe(sc)}else story();
+  if('IntersectionObserver' in window){new IntersectionObserver(en=>{en.forEach(x=>{inView=x.isIntersecting&&x.intersectionRatio>=.4})},{threshold:[0,.4,.6,1]}).observe(st);new IntersectionObserver((en,ob)=>{if(en.some(x=>x.isIntersecting)&&!seen){seen=true;ob.disconnect();story()}},{threshold:.3}).observe(sc)}else story();
 }
 </script>
 </body>

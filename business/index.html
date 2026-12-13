@@ -241,7 +241,7 @@ a.shot::before{z-index:1}
 /* steps */
 .steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
 .steps li{position:relative}
-.steps li::before{content:"";display:block;width:30px;height:30px;border-radius:50%;background:var(--bg);border:5px solid var(--coral);margin-bottom:14px;position:relative;z-index:1}
+.steps li::before{content:"";display:block;box-sizing:border-box;width:30px;height:30px;border-radius:50%;background:var(--bg);border:5px solid var(--coral);margin-bottom:14px;position:relative;z-index:1}
 .steps li:last-child::before{background:var(--coral)}
 .steps li:not(:last-child)::after{content:"";position:absolute;top:13.5px;inset-inline-start:15px;width:calc(100% + 18px);height:3px;border-radius:3px;background:linear-gradient(90deg,var(--coral),var(--sea))}
 [dir=rtl] .steps li:not(:last-child)::after{background:linear-gradient(270deg,var(--coral),var(--sea))}

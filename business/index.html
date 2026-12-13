@@ -47,7 +47,11 @@ p{margin:0 0 1em}a{color:inherit}
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sea2) 92%,transparent);backdrop-filter:blur(10px);color:#fff;padding-inline:max(5vw,16px)}
 nav .in{display:flex;align-items:center;gap:10px;min-height:66px}
 .logo{display:flex;align-items:center;gap:10px;font:800 19px Alexandria,sans-serif;text-decoration:none;margin-inline-end:auto}
-.mark{width:38px;height:38px;border-radius:10px;display:block;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+.mark{width:42px;height:42px;border-radius:11px;display:block;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.3)}
+.logo .nm{display:flex;flex-direction:column;gap:2px;line-height:1.15}
+.logo .nm b{font:800 18px Alexandria,sans-serif}
+.logo .nm small{font-family:inherit;font-weight:500;font-size:13px;color:rgba(255,255,255,.68);white-space:nowrap}
+@media(max-width:380px){.logo .nm small{font-size:11.5px}.logo .nm b{font-size:16px}}
 .links{display:flex;gap:22px;margin-inline-end:12px}
 .links a{text-decoration:none;opacity:.85;font-weight:500}
 .links a:hover{opacity:1}
@@ -288,7 +292,7 @@ footer .dev a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 <body>
 
 <nav><div class="in">
-  <a class="logo" href="#top"><img class="mark" src="img/ys-logo.png" alt="" width="36" height="36"><span class="a">يحيى سالم</span><span class="e">Yehia Salem</span></a>
+  <a class="logo" href="#top"><img class="mark" src="img/ys-logo.png" alt="" width="40" height="40"><span class="nm"><b><span class="a">يحيى سالم</span><span class="e">Yehia Salem</span></b><small><span class="a">مطوّر مواقع وتطبيقات</span><span class="e">Web and app developer</span></small></span></a>
   <div class="links"><a href="#work"><span class="a">نماذج</span><span class="e">Samples</span></a><a href="#packages"><span class="a">الخدمات</span><span class="e">Services</span></a><a href="#how"><span class="a">إزاي بنشتغل</span><span class="e">How it works</span></a></div>
   <button id="lang" type="button" aria-label="Switch language">EN</button>
   <a class="btn c" href="#contact"><span class="a">كلّمني</span><span class="e">Talk to me</span></a>
@@ -297,7 +301,6 @@ footer .dev a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 <header class="band hero" id="top">
   <div class="in">
     <div>
-      <span class="pill"><i></i><span class="a">مطوّر مواقع وتطبيقات</span><span class="e">Web and app developer</span></span>
       <h1><span class="a">موقع باسم مكانك، والزبون <em>يطلب منك على طول</em></span><span class="e">A site with your name on it, where customers <em>order from you directly</em></span></h1>
       <p class="lead"><span class="a">بعمل للمطاعم والكافيهات والعيادات والبراندات المحلية مواقع بالعربي، شكلها حلو على الموبايل، وكل طلب أو حجز يوصلك على السيستم بتاعك أو على الواتساب أو الاتنين.</span><span class="e">I build Arabic-first websites for restaurants, cafés, clinics and local brands. They look great on a phone, and every order or booking reaches you on your internal system, on WhatsApp, or both.</span></p>
       <div class="ctas">

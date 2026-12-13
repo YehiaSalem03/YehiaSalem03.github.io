@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex">
 <title>Yehia Salem | Websites and apps for businesses</title>
 <link rel="icon" href="img/ys-icon-32.png" sizes="32x32" type="image/png">
@@ -20,11 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#080d2b);--ink:light-dark(#0c1442,#eef1ff);--soft:light-dark(#4a5384,#aab3e6);
---tint:light-dark(#eef1ff,#10184a);--card:light-dark(#ffffff,#121c55);--line:light-dark(#d6dcff,#24307a);
+:root{color-scheme:only light;
+--bg:#ffffff;--ink:#0c1442;--soft:#4a5384;
+--tint:#eef1ff;--card:#ffffff;--line:#d6dcff;
 --sea:#1570bd;--sea2:#141210;--coral:#5cc4ff;--warn:#c4371f;--sun:#ffc94a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
@@ -219,7 +219,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .sv.hi{background:var(--sea);color:#fff;border-color:transparent}
 .sv.hi p{color:rgba(255,255,255,.85)}.sv.hi .for{color:var(--sun)}.sv.hi .ico{background:rgba(255,255,255,.14)}
 .custom{margin-top:24px;border-radius:26px;padding:clamp(20px,3vw,30px);background:linear-gradient(120deg,var(--tint),color-mix(in srgb,var(--coral) 12%,var(--tint)));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
-.custom div{display:grid;gap:4px;max-width:40em}.custom b{font:800 clamp(19px,2.4vw,24px) Alexandria,sans-serif}.custom span{color:var(--soft)}
+.custom div{display:grid;gap:4px;max-width:40em}.custom b{font:800 clamp(19px,2.4vw,24px) Alexandria,sans-serif}.custom div>span{color:var(--soft)}
 .upk{margin:18px 0 0;color:var(--soft);font-size:15px}
 /* samples */
 .frame{border-radius:20px;background:var(--card);box-shadow:0 30px 60px -40px rgba(12,20,66,.5);overflow:hidden;border:1px solid var(--line)}

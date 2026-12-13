@@ -219,8 +219,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 <script>
 (function(){
 var R=document.documentElement,K='ys-biz-lang';
-function set(l){R.dataset.l=l;R.lang=l;R.dir=l=='en'?'ltr':'rtl';try{sessionStorage.setItem(K,l)}catch(e){}var b=document.getElementById('lang');if(b)b.textContent=l=='en'?'ع':'EN'}
-var s;try{s=sessionStorage.getItem(K)}catch(e){}set(location.hash=='#en'?'en':(s||'ar'));
+function set(l){R.dataset.l=l;R.lang=l;R.dir=l=='en'?'ltr':'rtl';try{localStorage.setItem(K,l)}catch(e){}var b=document.getElementById('lang');if(b)b.textContent=l=='en'?'ع':'EN'}
+var s;try{s=localStorage.getItem(K)}catch(e){}set(location.hash=='#en'?'en':(s||'ar'));
 document.getElementById('lang').onclick=function(){set(R.dataset.l=='en'?'ar':'en')};
 var t=document.getElementById('toast'),tm;
 window.say=function(ar,en){t.textContent=R.dataset.l=='en'?en:ar;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},3600)};

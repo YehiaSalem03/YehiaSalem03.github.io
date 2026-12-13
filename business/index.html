@@ -513,8 +513,8 @@ footer .dev a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   const adds=[...document.querySelectorAll('.add')],tot=document.getElementById('tot');
   const draw=()=>{let n=0,s=0;for(const b of adds){const q=+b.dataset.q;n+=q;s+=q*b.dataset.p}
     tot.textContent=n?(en()?`${n} items · ${s} EGP`:`${n} أصناف · ${s} ج`):(en()?'Cart is empty':'السلة فاضية')};
-  const set=l=>{r.dataset.l=l;r.lang=l;r.dir=l==='en'?'ltr':'rtl';lb.textContent=l==='en'?'ع':'EN';try{sessionStorage.setItem('ys-biz-lang',l)}catch(e){}draw()};
-  let s0='ar';try{s0=sessionStorage.getItem('ys-biz-lang')||'ar'}catch(e){}
+  const set=l=>{r.dataset.l=l;r.lang=l;r.dir=l==='en'?'ltr':'rtl';lb.textContent=l==='en'?'ع':'EN';try{localStorage.setItem('ys-biz-lang',l)}catch(e){}draw()};
+  let s0='ar';try{s0=localStorage.getItem('ys-biz-lang')||'ar'}catch(e){}
   if(location.hash==='#en')s0='en';
   set(s0);
   lb.addEventListener('click',()=>set(en()?'ar':'en'));

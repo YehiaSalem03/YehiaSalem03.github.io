@@ -159,7 +159,40 @@ body{background:var(--bg)}
 .sum{display:grid;gap:4px;margin:12px 0;font-size:15px}
 .sum div{display:flex;justify-content:space-between}
 .sum .tt{font-weight:800;font-size:17px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
-.wa{background:#e7f8ee;border-radius:16px;padding:14px;white-space:pre-line;font-size:14.5px;border:1px solid #c5ebd3;margin:10px 0 14px}
+.sheet .box{position:relative}
+.steps{display:flex;gap:6px;margin:0 46px 16px 0}
+[dir=rtl] .steps{margin:0 0 16px 46px}
+.steps span{flex:1;border-top:3px solid var(--line);padding-top:6px;font-size:12.5px;font-weight:700;color:var(--soft);text-align:center}
+.steps span.on{border-color:var(--c);color:var(--c2)}
+.x{position:absolute;top:14px;inset-inline-end:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--tint);color:var(--c2);font:400 22px/1 sans-serif;cursor:pointer}
+.pane[hidden]{display:none}
+.pane h3{margin:0 0 4px}
+.pane h4{margin:20px 0 8px;font-size:16px}
+.soft{color:var(--soft)}
+.back{border:0;background:none;color:var(--c);font:700 14px "IBM Plex Sans Arabic",sans-serif;padding:0;margin:0 0 10px;cursor:pointer}
+label.f small{font-weight:400;color:var(--soft);font-size:13px}
+input.f.bad{border-color:#b23a2e;background:#fff6f5}
+.err{display:none;color:#b23a2e;font-size:13px;margin-top:4px}
+.bad+.err{display:block}
+.pays{display:grid;gap:8px}
+.pay{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:#fff}
+.pay input{width:19px;height:19px;accent-color:var(--c);flex:none;margin:0}
+.pay b{display:block;font-size:15px}.pay small{color:var(--soft);font-size:13px}
+.pay:has(input:checked){border-color:var(--c);background:var(--tint)}
+.btn.wide{width:100%;margin-top:4px}
+.fine{color:var(--soft);font-size:12.5px;text-align:center;margin:10px 0 0}
+.done{text-align:center}
+.okc{width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;margin:4px auto 12px}
+.okc svg{width:32px;height:32px}
+.onum{margin:6px 0 2px;color:var(--soft)}.onum b{color:var(--c2);font:800 17px Alexandria,sans-serif}
+#omsg{margin:6px auto 14px;max-width:30em}
+.track{display:flex;gap:6px;margin:0 0 10px}
+.track span{flex:1;border-top:3px solid var(--line);padding-top:6px;font-size:12px;font-weight:700;color:var(--soft)}
+.track span.on{border-color:var(--c);color:var(--c2)}
+.olines{text-align:start}
+.line .q{font:700 13.5px Alexandria,sans-serif;white-space:nowrap}
+.done .sum{text-align:start}
+.done .ctas{justify-content:center}
 .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-bottom:18px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
 .kpi b{display:block;font:800 28px Alexandria,sans-serif;color:var(--c)}
@@ -207,9 +240,9 @@ body{background:var(--bg)}
 
 <section class="hero" id="top"><div class="in">
   <h1><span class="a">لبس قطن مريح لكل يوم، يوصلك لحد البيت</span><span class="e">Comfortable cotton for every day, delivered to your door</span></h1>
-  <p class="lead"><span class="a">اختار القطعة واللون والمقاس، والطلب يوصلنا على الواتساب. الدفع عند الاستلام.</span><span class="e">Pick the piece, the colour and the size, and your order reaches us on WhatsApp. Pay on delivery.</span></p>
+  <p class="lead"><span class="a">اختار القطعة واللون والمقاس، وكمّل طلبك في دقيقة. ادفع كاش عند الاستلام أو بالكارت أو إنستاباي.</span><span class="e">Pick the piece, the colour and the size, and check out in a minute. Pay cash on delivery, by card or with InstaPay.</span></p>
   <div class="ctas"><a class="btn f" href="#shop"><span class="a">شوف الكولكشن</span><span class="e">See the collection</span></a><a class="btn" href="#sizes"><span class="a">اعرف مقاسك</span><span class="e">Find your size</span></a></div>
-  <ul class="chips"><li><span class="a">توصيل للقاهرة والإسكندرية في ٢ لـ ٤ أيام</span><span class="e">Delivery to Cairo and Alexandria in 2 to 4 days</span></li><li><span class="a">الدفع كاش عند الاستلام أو إنستاباي</span><span class="e">Cash on delivery or InstaPay</span></li><li><span class="a">استبدال خلال ١٤ يوم</span><span class="e">Exchange within 14 days</span></li></ul>
+  <ul class="chips"><li><span class="a">توصيل للقاهرة والإسكندرية في ٢ لـ ٤ أيام</span><span class="e">Delivery to Cairo and Alexandria in 2 to 4 days</span></li><li><span class="a">كاش أو كارت أو إنستاباي</span><span class="e">Cash, card or InstaPay</span></li><li><span class="a">استبدال خلال ١٤ يوم</span><span class="e">Exchange within 14 days</span></li></ul>
 </div></section>
 
 <section class="sec" id="shop"><div class="in">
@@ -299,8 +332,8 @@ body{background:var(--bg)}
   <h2><span class="a">التوصيل والدفع والاستبدال</span><span class="e">Delivery, payment and exchange</span></h2>
   <div class="perks">
     <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><div><b><span class="a">توصيل لكل مصر</span><span class="e">Delivery across Egypt</span></b><span><span class="a">القاهرة والجيزة ٦٠ ج، إسكندرية ٥٠ ج، باقي المحافظات ٨٠ ج. مجاني فوق ١٬٥٠٠ ج.</span><span class="e">Cairo and Giza 60 EGP, Alexandria 50 EGP, other governorates 80 EGP. Free over 1,500 EGP.</span></span></div></div>
-    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><div><b><span class="a">ادفع زي ما يريحك</span><span class="e">Pay your way</span></b><span><span class="a">كاش عند الاستلام، أو إنستاباي قبل الشحن.</span><span class="e">Cash on delivery, or InstaPay before shipping.</span></span></div></div>
-    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg><div><b><span class="a">استبدال خلال ١٤ يوم</span><span class="e">Exchange within 14 days</span></b><span><span class="a">المقاس مش مظبوط؟ ابعتلنا على الواتساب ونبدله.</span><span class="e">Wrong size? Message us on WhatsApp and we swap it.</span></span></div></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><div><b><span class="a">ادفع زي ما يريحك</span><span class="e">Pay your way</span></b><span><span class="a">كاش عند الاستلام، أو كارت فيزا وماستركارد، أو إنستاباي.</span><span class="e">Cash on delivery, a Visa or Mastercard card, or InstaPay.</span></span></div></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg><div><b><span class="a">استبدال خلال ١٤ يوم</span><span class="e">Exchange within 14 days</span></b><span><span class="a">المقاس مش مظبوط؟ كلمنا بعد الاستلام ونبدله.</span><span class="e">Wrong size? Tell us after delivery and we swap it.</span></span></div></div>
   </div>
   <div style="margin-top:22px">
     <details><summary><span class="a">الطلب بيوصل إمتى؟</span><span class="e">When does my order arrive?</span></summary><p><span class="a">القاهرة والإسكندرية من ٢ لـ ٤ أيام، وباقي المحافظات من ٣ لـ ٦ أيام.</span><span class="e">Cairo and Alexandria in 2 to 4 days, other governorates in 3 to 6 days.</span></p></details>
@@ -312,16 +345,55 @@ body{background:var(--bg)}
 <footer><div class="in"><span><span class="a">قطن ستوديو · نموذج تجريبي</span><span class="e">Qotn Studio · demo</span></span><span><span class="a">الموقع من تصميم يحيى سالم</span><span class="e">Site by Yehia Salem</span></span></div></footer>
 
 <button class="bar" type="button" id="bar"><span class="n" id="cnt">0</span><span><span class="a">شوف الشنطة</span><span class="e">View your bag</span></span><span class="t" id="tot">0</span></button>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><div class="box">
-  <h3 id="sh"><span class="a">شنطتك</span><span class="e">Your bag</span></h3>
-  <div class="lines" id="lines"></div>
-  <div class="free" id="free"></div><div class="meter"><i id="meter"></i></div>
-  <label class="f" for="city"><span class="a">التوصيل لـ</span><span class="e">Deliver to</span></label>
-  <select class="f" id="city"><option value="60"></option><option value="50"></option><option value="80"></option></select>
-  <div class="sum"><div><span><span class="a">المنتجات</span><span class="e">Items</span></span><span id="sub"></span></div><div><span><span class="a">التوصيل</span><span class="e">Delivery</span></span><span id="ship"></span></div><div class="tt"><span><span class="a">الإجمالي، الدفع عند الاستلام</span><span class="e">Total, pay on delivery</span></span><span id="gt"></span></div></div>
-  <b><span class="a">ده اللي هيوصل للبراند على الواتساب:</span><span class="e">This is what the brand gets on WhatsApp:</span></b>
-  <div class="wa" id="wa"></div>
-  <div class="ctas"><button class="btn f" type="button" id="send"><span class="a">ابعت على واتساب</span><span class="e">Send on WhatsApp</span></button><button class="btn" type="button" id="close"><span class="a">كمّل تسوق</span><span class="e">Keep shopping</span></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Bag"><div class="box">
+  <div class="steps" id="steps"><span class="on"><span class="a">الشنطة</span><span class="e">Bag</span></span><span><span class="a">البيانات والدفع</span><span class="e">Details and payment</span></span><span><span class="a">تم</span><span class="e">Done</span></span></div>
+  <button class="x" type="button" id="close" aria-label="Close">×</button>
+  <div class="pane" id="p1">
+    <h3 id="sh"><span class="a">شنطتك</span><span class="e">Your bag</span></h3>
+    <div class="lines" id="lines"></div>
+    <div class="free" id="free"></div><div class="meter"><i id="meter"></i></div>
+    <div class="sum"><div><span><span class="a">المنتجات</span><span class="e">Items</span></span><span id="sub"></span></div><div><span><span class="a">التوصيل</span><span class="e">Delivery</span></span><span class="soft"><span class="a">بيتحدد حسب المحافظة</span><span class="e">Set by governorate next</span></span></div></div>
+    <div class="ctas"><button class="btn f" type="button" id="go"><span class="a">إتمام الطلب</span><span class="e">Go to checkout</span></button><button class="btn" type="button" id="more"><span class="a">كمّل تسوق</span><span class="e">Keep shopping</span></button></div>
+  </div>
+  <form class="pane" id="p2" novalidate hidden>
+    <button class="back" type="button" id="back"><span class="a">→ رجوع للشنطة</span><span class="e">← Back to bag</span></button>
+    <h3><span class="a">بيانات التوصيل</span><span class="e">Delivery details</span></h3>
+    <label class="f" for="nm"><span class="a">الاسم بالكامل</span><span class="e">Full name</span></label>
+    <input class="f" id="nm" autocomplete="name" required>
+    <span class="err"><span class="a">اكتب اسمك</span><span class="e">Enter your name</span></span>
+    <label class="f" for="ph"><span class="a">رقم الموبايل</span><span class="e">Mobile number</span> <small><span class="a">بنكلمك قبل ما نوصل</span><span class="e">We call before we arrive</span></small></label>
+    <input class="f" id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" required>
+    <span class="err"><span class="a">اكتب رقم موبايل مصري من ١١ رقم</span><span class="e">Enter an 11-digit Egyptian mobile number</span></span>
+    <label class="f" for="city"><span class="a">المحافظة</span><span class="e">Governorate</span></label>
+    <select class="f" id="city"><option value="60"></option><option value="50"></option><option value="80"></option></select>
+    <label class="f" for="ar"><span class="a">المنطقة</span><span class="e">Area</span></label>
+    <input class="f" id="ar" autocomplete="address-level3" required>
+    <span class="err"><span class="a">اكتب المنطقة</span><span class="e">Enter your area</span></span>
+    <label class="f" for="ad"><span class="a">العنوان بالتفصيل</span><span class="e">Full address</span></label>
+    <input class="f" id="ad" autocomplete="street-address" required>
+    <span class="err"><span class="a">اكتب الشارع ورقم العمارة</span><span class="e">Enter the street and building</span></span>
+    <label class="f" for="nt"><span class="a">ملاحظات للمندوب (اختياري)</span><span class="e">Notes for the courier (optional)</span></label>
+    <input class="f" id="nt">
+    <h4><span class="a">طريقة الدفع</span><span class="e">Payment</span></h4>
+    <div class="pays">
+      <label class="pay"><input type="radio" name="pay" value="0" checked><span><b><span class="a">كاش عند الاستلام</span><span class="e">Cash on delivery</span></b><small><span class="a">تقدر تقيس قبل ما تدفع</span><span class="e">You can try it on before you pay</span></small></span></label>
+      <label class="pay"><input type="radio" name="pay" value="1"><span><b><span class="a">كارت فيزا أو ماستركارد</span><span class="e">Visa or Mastercard</span></b><small><span class="a">بتدفع في صفحة دفع آمنة بعد تأكيد الطلب</span><span class="e">You pay on a secure payment page after you confirm</span></small></span></label>
+      <label class="pay"><input type="radio" name="pay" value="2"><span><b><span class="a">إنستاباي</span><span class="e">InstaPay</span></b><small><span class="a">بنبعتلك بيانات التحويل في رسالة، ونشحن بعد الدفع</span><span class="e">We text you the transfer details and ship once paid</span></small></span></label>
+    </div>
+    <div class="sum"><div><span><span class="a">المنتجات</span><span class="e">Items</span></span><span id="sub2"></span></div><div><span><span class="a">التوصيل</span><span class="e">Delivery</span></span><span id="ship"></span></div><div class="tt"><span><span class="a">الإجمالي</span><span class="e">Total</span></span><span id="gt"></span></div></div>
+    <button class="btn f wide" type="submit" id="place"></button>
+    <p class="fine"><span class="a">ده متجر تجريبي، فمفيش طلب حقيقي بيتبعت ولا فلوس بتتدفع.</span><span class="e">This is a demo store, so no real order is sent and nothing is charged.</span></p>
+  </form>
+  <div class="pane done" id="p3" hidden>
+    <div class="okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3><span class="a">طلبك اتأكد</span><span class="e">Your order is confirmed</span></h3>
+    <p class="onum"><span><span class="a">رقم الطلب</span><span class="e">Order number</span></span> <b id="onum" dir="ltr"></b></p>
+    <p id="omsg"></p>
+    <div class="track"><span class="on"><span class="a">اتأكد</span><span class="e">Confirmed</span></span><span><span class="a">بيتجهز</span><span class="e">Packing</span></span><span><span class="a">اتشحن</span><span class="e">Shipped</span></span><span><span class="a">وصل</span><span class="e">Delivered</span></span></div>
+    <div class="olines" id="olines"></div>
+    <div class="sum"><div><span><span class="a">المنتجات</span><span class="e">Items</span></span><span id="osub"></span></div><div><span><span class="a">التوصيل</span><span class="e">Delivery</span></span><span id="oship"></span></div><div class="tt"><span><span class="a">الإجمالي</span><span class="e">Total</span></span><span id="ogt"></span></div><div><span><span class="a">الدفع</span><span class="e">Payment</span></span><span id="opay"></span></div></div>
+    <div class="ctas"><button class="btn f" type="button" id="done"><span class="a">كمّل تسوق</span><span class="e">Continue shopping</span></button></div>
+  </div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -341,19 +413,28 @@ document.querySelectorAll('.mmap').forEach(function(m){var z=1,mz=m.querySelecto
 
 (function(){
 var D={"n": [ ["تيشيرت قطن كلاسيك", "Classic cotton tee"], ["تيشيرت أوفر سايز، قطعتين", "Oversized tee, 2-pack"], ["تيشيرت يومي", "Everyday tee"], ["هودي تقيل أسود", "Heavyweight hoodie"], ["هودي فليس أوف وايت", "Fleece hoodie"], ["هودي طوبي", "Rust hoodie"], ["هودي تركواز", "Teal hoodie"], ["هودي أحمر قصير", "Cropped red hoodie"], ["هودي بمبي", "Pink hoodie"], ["بلوفر تريكو بيج", "Tan knit sweater"], ["سويتشيرت أبيض", "Crew sweatshirt"], ["قميص كتان", "Linen shirt"], ["قميص كاروهات كحلي", "Navy check shirt"], ["قميص فلانيل أحمر", "Red flannel shirt"], ["أوفر شيرت زيتي", "Utility overshirt"], ["جينز ستريت", "Straight jeans"], ["جينز ريلاكس", "Relaxed jeans"], ["جينز سليم", "Slim jeans"], ["فستان كم منفوخ", "Puff-sleeve dress"], ["فستان دانتيل", "Lace slip dress"], ["فستان ميدي أبيض", "White midi dress"], ["جمبسوت قصير", "Terry playsuit"], ["جاكيت بومبر", "Bomber jacket"], ["جاكيت جينز فرو", "Sherpa denim jacket"], ["جاكيت جلد بني", "Brown leather jacket"] ], "p": [349, 599, 299, 849, 749, 749, 799, 699, 699, 899, 599, 699, 549, 599, 899, 849, 799, 749, 999, 1099, 949, 649, 1299, 1499, 2499], "c": {"wht": ["أبيض", "White"], "blk": ["أسود", "Black"], "gry": ["رمادي", "Grey"], "mnt": ["نعناعي", "Mint"], "red": ["أحمر", "Red"], "nvy": ["كحلي", "Navy"], "mrn": ["نبيتي", "Maroon"], "ylw": ["أصفر", "Yellow"], "ofw": ["أوف وايت", "Off-white"], "rst": ["طوبي", "Rust"], "tea": ["تركواز", "Teal"], "pnk": ["بمبي", "Pink"], "tan": ["بيج", "Tan"], "olv": ["زيتي", "Olive"], "lbl": ["جينز فاتح", "Light wash"], "dbl": ["جينز غامق", "Dark wash"], "mbl": ["جينز متوسط", "Mid wash"], "org": ["برتقالي", "Orange"], "grn": ["أخضر", "Green"], "brn": ["بني", "Brown"], "sky": ["لبني", "Sky blue"]}};
-var bag=[],FREE=1500,R=document.documentElement;
+var bag=[],FREE=1500,R=document.documentElement,last=null;
 var bar=document.getElementById('bar'),sheet=document.getElementById('sheet'),items=[].slice.call(document.querySelectorAll('.item'));
 var SORT=[ ['المقترح','Recommended'],['السعر: من الأقل','Price: low to high'],['السعر: من الأعلى','Price: high to low'] ];
 var CITY=[ ['القاهرة والجيزة (٦٠ ج)','Cairo and Giza (60 EGP)'],['الإسكندرية (٥٠ ج)','Alexandria (50 EGP)'],['محافظة تانية (٨٠ ج)','Another governorate (80 EGP)'] ];
+var CN=[ ['القاهرة أو الجيزة','Cairo or Giza'],['الإسكندرية','Alexandria'],['',''] ];
+var PAY=[ ['كاش عند الاستلام','Cash on delivery'],['كارت (صفحة دفع آمنة)','Card (secure payment page)'],['إنستاباي','InstaPay'] ];
+var AD='٠١٢٣٤٥٦٧٨٩';
+function $(id){return document.getElementById(id)}
 function L(){return en()?1:0}
 function cur(n){return n.toLocaleString('en-US')+(en()?' EGP':' ج.م')}
-function opts(id,a){var o=document.getElementById(id).options;for(var i=0;i<o.length;i++)o[i].textContent=a[i][L()]}
-function count(){var n=items.filter(function(it){return !it.hidden}).length;document.getElementById('count').textContent=en()?n+' pieces':n+' قطعة'}
+function num(s){return String(s).replace(/[٠-٩]/g,function(d){return AD.indexOf(d)})}
+function opts(id,a){var o=$(id).options;for(var i=0;i<o.length;i++)o[i].textContent=a[i][L()]}
+function count(){var n=items.filter(function(it){return !it.hidden}).length;$('count').textContent=en()?n+' pieces':n+' قطعة'}
 function names(){items.forEach(function(it){var s=it.querySelector('.sw.on');it.querySelector('.cn').textContent=D.c[s.dataset.k][L()]})}
-function draw(){var n=0,t=0;bag.forEach(function(x){n+=x.q;t+=x.q*D.p[x.i]});
- document.getElementById('cnt').textContent=n;document.getElementById('tot').textContent=cur(t);bar.classList.toggle('show',n>0);
- opts('sort',SORT);opts('city',CITY);names();count();if(sheet.classList.contains('open'))fill();return t}
-document.getElementById('items').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var it=b.closest('.item');
+function save(){try{localStorage.setItem('qotn-bag',JSON.stringify(bag))}catch(e){}}
+try{var sv=JSON.parse(localStorage.getItem('qotn-bag')||'[]');if(Array.isArray(sv))bag=sv.filter(function(x){return x&&D.p[x.i]!=null&&D.c[x.k]&&x.q>0})}catch(e){}
+function subt(){var t=0;bag.forEach(function(x){t+=x.q*D.p[x.i]});return t}
+function fee(sub){return sub>=FREE?0:+$('city').value}
+function draw(){var n=0,t=subt();bag.forEach(function(x){n+=x.q});
+ $('cnt').textContent=n;$('tot').textContent=cur(t);bar.classList.toggle('show',n>0&&!sheet.classList.contains('open'));
+ opts('sort',SORT);opts('city',CITY);names();count();if(sheet.classList.contains('open')){fill();if(last)done()}save();return t}
+$('items').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var it=b.closest('.item');
  if(b.classList.contains('sw')){it.querySelectorAll('.sw').forEach(function(x){x.classList.toggle('on',x===b)});names();return}
  if(b.classList.contains('z')){it.querySelectorAll('.z').forEach(function(x){x.classList.toggle('on',x===b)});it.querySelector('.zs').classList.remove('ask');return}
  if(b.classList.contains('add')){var z=it.querySelector('.z.on'),zs=it.querySelector('.zs');
@@ -362,28 +443,53 @@ document.getElementById('items').addEventListener('click',function(e){var b=e.ta
   bag.forEach(function(x){if(x.i==i&&x.k==k&&x.s==s)f=x});if(f)f.q++;else bag.push({i:i,k:k,s:s,q:1});
   draw();say('اتضافت للشنطة ✓ مقاس '+s,'Added to your bag ✓ size '+s)}});
 function filter(){var c=document.querySelector('#tabs .on').dataset.c;items.forEach(function(it){it.hidden=!(c=='all'||it.dataset.c==c||(c=='sale'&&it.hasAttribute('data-sale')))});count()}
-document.getElementById('tabs').addEventListener('pick',filter);
-document.getElementById('sort').addEventListener('change',function(){var v=+this.value,box=document.getElementById('items');
+$('tabs').addEventListener('pick',filter);
+$('sort').addEventListener('change',function(){var v=+this.value,box=$('items');
  items.slice().sort(function(a,b){var i=+a.dataset.id,j=+b.dataset.id;return v==0?i-j:v==1?D.p[i]-D.p[j]:D.p[j]-D.p[i]}).forEach(function(it){box.appendChild(it)})});
-function fill(){var l=L(),box=document.getElementById('lines'),sub=0,txt=[];box.innerHTML='';
- bag.forEach(function(x,j){sub+=x.q*D.p[x.i];var col=D.c[x.k][l],nm=D.n[x.i][l];
-  var d=document.createElement('div');d.className='line';
-  d.innerHTML='<img alt="" src="'+document.querySelector('.item[data-id="'+x.i+'"] img').getAttribute('src')+'"><span><b></b><small></small></span><span class="qty"><button type="button" data-j="'+j+'" data-d="-1" aria-label="-">−</button><output>'+x.q+'</output><button type="button" data-j="'+j+'" data-d="1" aria-label="+">+</button></span>';
-  d.querySelector('b').textContent=nm;d.querySelector('small').textContent=col+' · '+(l?'Size ':'مقاس ')+x.s+' · '+cur(D.p[x.i]);box.appendChild(d);
-  txt.push(x.q+' × '+nm+' · '+col+' · '+(l?'size ':'مقاس ')+x.s)});
- var c=document.getElementById('city'),fee=sub>=FREE?0:+c.value,left=FREE-sub;
- document.getElementById('free').textContent=left>0?(l?'Add '+cur(left)+' more for free delivery':'ضيف بـ '+cur(left)+' كمان والتوصيل يبقى مجاني'):(l?'Free delivery unlocked':'التوصيل عليك مجاني');
- document.getElementById('meter').style.width=Math.min(100,sub/FREE*100)+'%';
- document.getElementById('sub').textContent=cur(sub);document.getElementById('ship').textContent=fee?cur(fee):(l?'Free':'مجاني');document.getElementById('gt').textContent=cur(sub+fee);
- document.getElementById('wa').textContent=(l?'Hi, I would like to order:\n':'أهلاً، عايز أطلب:\n')+txt.join('\n')+'\n'+(l?'Deliver to: ':'التوصيل لـ: ')+c.options[c.selectedIndex].textContent.replace(/ \(.*\)$/,'')+'\n'+(l?'Total on delivery: ':'الإجمالي عند الاستلام: ')+cur(sub+fee)}
-document.getElementById('lines').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=bag[+b.dataset.j];x.q+=+b.dataset.d;
- if(x.q<1)bag.splice(+b.dataset.j,1);draw();if(!bag.length)sheet.classList.remove('open')});
-document.getElementById('city').addEventListener('change',fill);
-bar.onclick=function(){sheet.classList.add('open');fill()};
-document.getElementById('close').onclick=function(){sheet.classList.remove('open')};
-sheet.onclick=function(e){if(e.target===sheet)sheet.classList.remove('open')};
-document.getElementById('send').onclick=function(){sheet.classList.remove('open');say('في الموقع الحقيقي، الزرار ده بيفتح واتساب البراند والرسالة مكتوبة جاهزة.','On the real site, this button opens the brand\'s WhatsApp with the message ready.')};
-document.getElementById('lang').addEventListener('click',draw);
+function img(i){return document.querySelector('.item[data-id="'+i+'"] img').getAttribute('src')}
+function desc(x,l){return D.c[x.k][l]+' · '+(l?'Size ':'مقاس ')+x.s}
+function fill(){var l=L(),box=$('lines'),sub=subt();box.innerHTML='';
+ bag.forEach(function(x,j){var d=document.createElement('div');d.className='line';
+  d.innerHTML='<img alt="" src="'+img(x.i)+'"><span><b></b><small></small></span><span class="qty"><button type="button" data-j="'+j+'" data-d="-1" aria-label="-">−</button><output>'+x.q+'</output><button type="button" data-j="'+j+'" data-d="1" aria-label="+">+</button></span>';
+  d.querySelector('b').textContent=D.n[x.i][l];d.querySelector('small').textContent=desc(x,l)+' · '+cur(D.p[x.i]);box.appendChild(d)});
+ var left=FREE-sub,f=fee(sub);
+ $('free').textContent=left>0?(l?'Add '+cur(left)+' more for free delivery':'ضيف بـ '+cur(left)+' كمان والتوصيل يبقى مجاني'):(l?'Free delivery unlocked':'التوصيل عليك مجاني');
+ $('meter').style.width=Math.min(100,sub/FREE*100)+'%';
+ $('sub').textContent=cur(sub);$('sub2').textContent=cur(sub);$('ship').textContent=f?cur(f):(l?'Free':'مجاني');$('gt').textContent=cur(sub+f);
+ $('place').textContent=(l?'Place order · ':'أكّد الطلب · ')+cur(sub+f)}
+function step(n){['p1','p2','p3'].forEach(function(p,i){$(p).hidden=i!=n});
+ [].forEach.call($('steps').children,function(s,i){s.classList.toggle('on',i<=n)});sheet.setAttribute('aria-label',L()?['Your bag','Checkout','Order confirmed'][n]:['شنطتك','إتمام الطلب','طلبك اتأكد'][n]);sheet.querySelector('.box').scrollTop=0}
+function open(){sheet.classList.add('open');bar.classList.remove('show');last=null;step(0);fill()}
+function shut(){sheet.classList.remove('open');if(last){last=null;}draw()}
+$('lines').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=bag[+b.dataset.j];x.q+=+b.dataset.d;
+ if(x.q<1)bag.splice(+b.dataset.j,1);draw();if(!bag.length)shut()});
+$('city').addEventListener('change',fill);
+bar.onclick=open;
+$('close').onclick=shut;$('more').onclick=shut;$('done').onclick=shut;
+sheet.onclick=function(e){if(e.target===sheet)shut()};
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&sheet.classList.contains('open'))shut()});
+$('go').onclick=function(){step(1);fill();setTimeout(function(){$('nm').focus()},50)};
+$('back').onclick=function(){step(0)};
+var F=['nm','ph','ar','ad'];
+F.forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad')})});
+function ok(id){var v=num($(id).value).trim();
+ if(id=='ph'){v=v.replace(/[\s-]/g,'').replace(/^\+?20(?=1)/,'0');return /^01[0125][0-9]{8}$/.test(v)?v:''}
+ return v.length>=(id=='ad'?5:2)?v:''}
+$('p2').addEventListener('submit',function(e){e.preventDefault();var bad=null,v={};
+ F.forEach(function(id){var r=ok(id);$(id).classList.toggle('bad',!r);if(!r&&!bad)bad=id;v[id]=r});
+ if(bad){$(bad).focus();say('راجع الخانات اللي باللون الأحمر','Check the fields in red');return}
+ var n=2319;try{n=+(localStorage.getItem('qotn-order')||2318)+1;localStorage.setItem('qotn-order',n)}catch(e){}
+ var sub=subt(),c=$('city').selectedIndex;
+ last={no:'QS-'+n,name:v.nm,ph:v.ph,area:v.ar,c:c,pay:+document.querySelector('input[name=pay]:checked').value,lines:bag.slice(),sub:sub,fee:fee(sub)};
+ bag=[];save();$('cnt').textContent='0';$('tot').textContent=cur(0);done();step(2)});
+function done(){var l=L(),o=last,where=o.area+(CN[o.c][l]?(l?', ':'، ')+CN[o.c][l]:''),days=o.c<2?(l?'2 to 4 days':'٢ لـ ٤ أيام'):(l?'3 to 6 days':'٣ لـ ٦ أيام');
+ $('onum').textContent=o.no;
+ $('omsg').textContent=l?'Thanks, '+o.name+'. It reaches you in '+where+' within '+days+', and we\'ll text '+o.ph+' when it ships.':'شكراً يا '+o.name+'. الطلب هيوصلك في '+where+' خلال '+days+'، وهنبعتلك رسالة على '+o.ph+' أول ما يتشحن.';
+ var box=$('olines');box.innerHTML='';o.lines.forEach(function(x){var d=document.createElement('div');d.className='line';
+  d.innerHTML='<img alt="" src="'+img(x.i)+'"><span><b></b><small></small></span><span class="q"></span>';
+  d.querySelector('b').textContent=D.n[x.i][l];d.querySelector('small').textContent=desc(x,l);d.querySelector('.q').textContent=x.q+' × '+cur(D.p[x.i]);box.appendChild(d)});
+ $('osub').textContent=cur(o.sub);$('oship').textContent=o.fee?cur(o.fee):(l?'Free':'مجاني');$('ogt').textContent=cur(o.sub+o.fee);$('opay').textContent=PAY[o.pay][l]}
+$('lang').addEventListener('click',draw);
 draw();
 })();
 </script>

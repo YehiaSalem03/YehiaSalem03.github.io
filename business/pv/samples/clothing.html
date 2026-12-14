@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><meta name="robots" content="noindex">
+<title>Qotn Studio (demo)</title>
+<link rel="icon" href="../img/ys-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/ys-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--bg:#fff;--ink:#1d1410;--soft:#6b5a50;--card:#fff;--line:#eadfd6;--tint:#fbf5f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+:root[data-l=en] .a{display:none}:root:not([data-l=en]) .e{display:none}
+h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(34px,6.5vw,64px);font-weight:800}
+h2{font-size:clamp(26px,4vw,40px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.in{max-width:1140px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.sec{padding-block:clamp(44px,7vw,90px)}
+.sec.t{background:var(--tint)}
+.lead{font-size:clamp(16px,2vw,19px);color:var(--soft);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.f{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 12px 26px -12px var(--c)}
+.btn.w{background:#fff;border-color:#fff;color:var(--c2)}
+/* demo strip */
+.demo{background:#0c1442;color:#fff;font-size:13.5px}
+.demo .in{display:flex;align-items:center;gap:10px;min-height:44px}
+.demo b{margin-inline-end:auto;font-weight:600}
+.demo a,.demo button{color:#fff;opacity:.9;font:600 13.5px "IBM Plex Sans Arabic",sans-serif;background:none;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;text-decoration:none;cursor:pointer;min-height:32px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Alexandria,sans-serif;text-decoration:none;margin-inline-end:auto}
+.brand i{width:36px;height:36px;border-radius:11px;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-size:17px}
+.nav{display:flex;gap:20px}.nav a{text-decoration:none;color:var(--soft);font-weight:500}
+@media(max-width:760px){.nav{display:none}}
+header .btn{min-height:42px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{position:relative;color:#fff;min-height:min(78vh,640px);display:flex;align-items:flex-end;background:var(--c2) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.35) 40%,var(--shade) 100%)}
+.hero .in{position:relative;width:100%;padding-block:clamp(40px,8vw,80px)}
+.hero .lead{color:rgba(255,255,255,.9)}
+.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.35);max-width:14em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:500}
+/* generic */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:inherit;border-radius:12px;padding:8px 14px;font:600 14.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;min-height:44px}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+input.f,select.f,textarea.f{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font:16px "IBM Plex Sans Arabic",sans-serif;background:#fff;color:inherit}
+.map{aspect-ratio:16/9;border-radius:18px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--soft);text-align:center;padding:16px;background:var(--tint)}
+.info{display:grid;gap:12px}.info div{display:flex;gap:12px;align-items:flex-start}
+.info svg{width:22px;height:22px;flex:none;color:var(--c);margin-top:3px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--c);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--soft)}
+footer{background:var(--c2);color:rgba(255,255,255,.85);padding-block:28px;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.toast{position:fixed;inset-inline:16px;bottom:24px;margin-inline:auto;max-width:440px;background:#0c1442;color:#fff;border-radius:16px;padding:14px 16px;font-size:14.5px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:none}
+.tag{display:inline-block;background:var(--tint);color:var(--c2);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.mmap{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#f2efe9;box-shadow:0 24px 44px -32px rgba(0,0,0,.45);isolation:isolate}
+@media(max-width:600px){.mmap{aspect-ratio:4/3.3}}
+.mmap .mz{position:absolute;inset:0;transition:transform .4s ease}
+.mmap .ms{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mmap .lbl{position:absolute;transform:translate(-50%,-50%);font-size:11.5px;font-weight:600;color:#6b7280;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.mmap .lbl.sea{color:#3a77a6;font-size:12.5px;text-shadow:none;font-style:italic}
+.mmap .lbl.area{font-size:13px;font-weight:700;color:#8a8f98;letter-spacing:.5px}
+.mmap .pin{position:absolute;width:32px;height:42px;transform:translate(-50%,-100%);color:var(--c);filter:drop-shadow(0 6px 5px rgba(0,0,0,.25));z-index:2}
+.mmap .pin svg{width:100%;height:100%;display:block}
+.mmap .pulse{position:absolute;left:50%;bottom:-5px;width:18px;height:8px;margin-left:-9px;border-radius:50%;background:var(--c);animation:mp 1.8s ease-out infinite}
+@keyframes mp{0%{transform:scale(.6);opacity:.55}100%{transform:scale(3.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mmap .pulse{animation:none;opacity:.3}.mmap .mz{transition:none}}
+.mmap .pcard{position:absolute;transform:translate(-50%,10px);background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 12px 26px -14px rgba(0,0,0,.4);display:grid;gap:1px;text-align:center;white-space:nowrap;z-index:2}
+.mmap .pcard b{font-size:14px;color:var(--c2)}
+.mmap .pcard small{font-size:12px;color:var(--soft)}
+.mmap .demo{position:absolute;inset-inline-start:12px;top:12px;background:rgba(255,255,255,.94);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700;color:var(--c2);z-index:3}
+.mmap .zoom{position:absolute;inset-inline-end:12px;top:12px;display:grid;background:#fff;border-radius:12px;box-shadow:0 8px 18px -10px rgba(0,0,0,.4);overflow:hidden;z-index:3}
+.mmap .zoom button{width:34px;height:34px;border:0;background:#fff;color:#333;font:700 18px/1 inherit;cursor:pointer}
+.mmap .zoom button+button{border-top:1px solid #eee}
+.mmap .gm{position:absolute;inset-inline-start:12px;bottom:12px;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;background:#fff;color:#1a5fd0;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:700;box-shadow:0 10px 22px -12px rgba(0,0,0,.45);cursor:pointer;z-index:3}
+.mmap .gm svg{width:17px;height:17px}
+
+:root{--c:#2f5d50;--c2:#17231f;--shade:rgba(16,24,21,.9);--tint:#eef3ef;--line:#e4e0d6;--bg:#faf8f3}
+body{background:var(--bg)}
+.hero{background-image:url(../img/h-clothing.jpg);background-position:center 35%}
+.strip{background:var(--c);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:7px 12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:18px 0 22px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;min-width:0;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .chip{white-space:nowrap;flex:none;padding-inline:16px}
+.sort{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.sort select{min-height:42px;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;font:600 14px "IBM Plex Sans Arabic",sans-serif;background:#fff;color:var(--ink)}
+.count{color:var(--soft);font-size:14px;margin:-8px 0 16px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px 18px}
+.item[hidden]{display:none}
+.item{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
+.item:hover{box-shadow:0 18px 34px -24px rgba(20,40,32,.55)}
+.item .ph{position:relative;background:#efebe2}
+.item img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto;display:block;transition:transform .5s}
+.item:hover img{transform:scale(1.03)}
+.item .ph{overflow:hidden}
+.hot{position:absolute;top:0;inset-inline-start:0;z-index:1;margin:12px;background:#fff;color:var(--c2);font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;box-shadow:0 4px 12px -6px rgba(0,0,0,.4)}
+.hot.off{background:#b23a2e;color:#fff}
+.item .b{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{font-size:17px;margin:0}
+.item small{color:var(--soft);font-size:13.5px;line-height:1.5}
+.item .p{font:800 18px Alexandria,sans-serif;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.item .p span{font:500 13px "IBM Plex Sans Arabic",sans-serif;color:var(--soft)}
+.item .p s{font:500 14px Alexandria,sans-serif;color:#9a8f84}
+.sws{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:26px}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:var(--s);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--c2)}
+.cn{font-style:normal;font-size:13px;color:var(--soft);margin-inline-start:2px}
+.zs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.z{min-width:40px;height:34px;padding:0 6px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:inherit;font:600 13px Alexandria,sans-serif;cursor:pointer}
+.z.on{background:var(--c2);border-color:var(--c2);color:#fff}
+.z:disabled{color:#b9b2a8;text-decoration:line-through;cursor:not-allowed;background:#f6f3ee}
+.add{margin-top:8px;min-height:44px;border:0;border-radius:12px;background:var(--c);color:#fff;font:700 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.add.ask{animation:nudge .35s}
+@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.zs.ask .z:not(:disabled){border-color:#b23a2e}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:8px}
+.perk{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.perk svg{width:28px;height:28px;flex:none;color:var(--c)}
+.perk b{display:block;margin-bottom:2px}.perk span{color:var(--soft);font-size:14px}
+.guide{overflow-x:auto;margin-top:12px}
+.guide table{border-collapse:collapse;width:100%;min-width:420px;background:#fff;border-radius:14px;overflow:hidden;font-size:14.5px}
+.guide th,.guide td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.guide th{background:var(--tint);font-weight:700}
+.bar{position:fixed;inset-inline:12px;bottom:12px;z-index:30;max-width:620px;margin-inline:auto;background:var(--c2);color:#fff;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .3s;border:0;width:calc(100% - 24px);font:700 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-align:start}
+.bar.show{transform:none}
+.toast{bottom:86px}
+.bar .n{background:rgba(255,255,255,.2);border-radius:10px;padding:2px 10px}
+.bar .t{margin-inline-start:auto}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(8,14,12,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .box{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 20px 26px;max-height:90vh;overflow:auto}
+.lines{margin:6px 0 4px}
+.line{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{width:54px;height:66px;object-fit:cover;border-radius:10px}
+.line b{display:block;font-size:15px}.line small{color:var(--soft);font-size:13px}
+.line .qty{display:flex;align-items:center;gap:6px}
+.line .qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--tint);color:var(--c2);font:700 17px/1 sans-serif;cursor:pointer}
+.line .qty output{min-width:16px;text-align:center;font:700 15px Alexandria,sans-serif}
+.free{margin:14px 0 4px;font-size:14px;font-weight:600}
+.meter{height:8px;border-radius:99px;background:var(--tint);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .3s}
+.sum{display:grid;gap:4px;margin:12px 0;font-size:15px}
+.sum div{display:flex;justify-content:space-between}
+.sum .tt{font-weight:800;font-size:17px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.sheet .box{position:relative}
+.steps{display:flex;gap:6px;margin:0 46px 16px 0}
+[dir=rtl] .steps{margin:0 0 16px 46px}
+.steps span{flex:1;border-top:3px solid var(--line);padding-top:6px;font-size:12.5px;font-weight:700;color:var(--soft);text-align:center}
+.steps span.on{border-color:var(--c);color:var(--c2)}
+.x{position:absolute;top:14px;inset-inline-end:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--tint);color:var(--c2);font:400 22px/1 sans-serif;cursor:pointer}
+.pane[hidden]{display:none}
+.pane h3{margin:0 0 4px}
+.pane h4{margin:20px 0 8px;font-size:16px}
+.soft{color:var(--soft)}
+.back{border:0;background:none;color:var(--c);font:700 14px "IBM Plex Sans Arabic",sans-serif;padding:0;margin:0 0 10px;cursor:pointer}
+label.f small{font-weight:400;color:var(--soft);font-size:13px}
+input.f.bad{border-color:#b23a2e;background:#fff6f5}
+.err{display:none;color:#b23a2e;font-size:13px;margin-top:4px}
+.bad+.err{display:block}
+.pays{display:grid;gap:8px}
+.pay{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:#fff}
+.pay input{width:19px;height:19px;accent-color:var(--c);flex:none;margin:0}
+.pay b{display:block;font-size:15px}.pay small{color:var(--soft);font-size:13px}
+.pay:has(input:checked){border-color:var(--c);background:var(--tint)}
+.btn.wide{width:100%;margin-top:4px}
+.fine{color:var(--soft);font-size:12.5px;text-align:center;margin:10px 0 0}
+.done{text-align:center}
+.okc{width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;margin:4px auto 12px}
+.okc svg{width:32px;height:32px}
+.onum{margin:6px 0 2px;color:var(--soft)}.onum b{color:var(--c2);font:800 17px Alexandria,sans-serif}
+#omsg{margin:6px auto 14px;max-width:30em}
+.track{display:flex;gap:6px;margin:0 0 10px}
+.track span{flex:1;border-top:3px solid var(--line);padding-top:6px;font-size:12px;font-weight:700;color:var(--soft)}
+.track span.on{border-color:var(--c);color:var(--c2)}
+.olines{text-align:start}
+.line .q{font:700 13.5px Alexandria,sans-serif;white-space:nowrap}
+.done .sum{text-align:start}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.kpi b{display:block;font:800 28px Alexandria,sans-serif;color:var(--c)}
+.kpi span{color:var(--soft);font-size:14px}
+.orders{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.orders div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font-size:14.5px}
+.orders div:first-child{border-top:0}
+.st{font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;background:#fff1d6;color:#8a5a00;white-space:nowrap}
+.st.ok{background:#e2f6ea;color:#17703f}
+.st.low{background:#fde4e1;color:#9b2a1f}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.h3s{font-size:18px;margin:22px 0 10px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+.tools{margin:14px 0 16px}
+.sort{width:100%}.sort select{flex:1}
+.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.item{border-radius:16px}
+.item .b{padding:10px 9px 11px;gap:5px}
+.item h3{font-size:14.5px;line-height:1.3}
+.item small{display:none}
+.item .p{font-size:15.5px;gap:4px}
+.item .p span{font-size:11.5px}.item .p s{font-size:12.5px}
+.sw{width:19px;height:19px}
+.sws{gap:5px;min-height:22px}
+.cn{display:none}
+.zs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.zs.w6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.z{min-width:0;height:30px;padding:0;font-size:11px;border-radius:8px}
+.add{min-height:38px;font-size:13.5px;border-radius:10px;margin-top:6px}
+.hot{margin:8px;font-size:11px;padding:2px 8px}
+}
+</style>
+<script data-goatcounter="https://yehiasalem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/gc.js" defer></script>
+</head>
+<body>
+<div class="demo"><div class="in"><b><span class="a">نموذج تجريبي من يحيى سالم · مش مكان حقيقي</span><span class="e">A demo by Yehia Salem · not a real place</span></b><a href="../index.html#work"><span class="a">رجوع</span><span class="e">Back</span></a><button id="lang" type="button">EN</button></div></div>
+
+<div class="strip"><span class="a">شحن مجاني للطلبات فوق ١٬٥٠٠ ج.م</span><span class="e">Free delivery on orders over 1,500 EGP</span></div>
+<header><div class="in">
+  <a class="brand" href="#top"><i>ق</i><span><span class="a">قطن ستوديو</span><span class="e">Qotn Studio</span></span></a>
+  <nav class="nav"><a href="#shop"><span class="a">المحل</span><span class="e">Shop</span></a><a href="#sizes"><span class="a">دليل المقاسات</span><span class="e">Size guide</span></a><a href="#owner"><span class="a">لصاحب البراند</span><span class="e">For the owner</span></a><a href="#help"><span class="a">التوصيل والاستبدال</span><span class="e">Delivery and exchange</span></a></nav>
+  <a class="btn f" href="#shop"><span class="a">تسوّق دلوقتي</span><span class="e">Shop now</span></a>
+</div></header>
+
+<section class="hero" id="top"><div class="in">
+  <h1><span class="a">لبس قطن مريح لكل يوم، يوصلك لحد البيت</span><span class="e">Comfortable cotton for every day, delivered to your door</span></h1>
+  <p class="lead"><span class="a">اختار القطعة واللون والمقاس، وكمّل طلبك في دقيقة. ادفع كاش عند الاستلام أو بالكارت أو إنستاباي.</span><span class="e">Pick the piece, the colour and the size, and check out in a minute. Pay cash on delivery, by card or with InstaPay.</span></p>
+  <div class="ctas"><a class="btn f" href="#shop"><span class="a">شوف الكولكشن</span><span class="e">See the collection</span></a><a class="btn" href="#sizes"><span class="a">اعرف مقاسك</span><span class="e">Find your size</span></a></div>
+  <ul class="chips"><li><span class="a">توصيل للقاهرة والإسكندرية في ٢ لـ ٤ أيام</span><span class="e">Delivery to Cairo and Alexandria in 2 to 4 days</span></li><li><span class="a">كاش أو كارت أو إنستاباي</span><span class="e">Cash, card or InstaPay</span></li><li><span class="a">استبدال خلال ١٤ يوم</span><span class="e">Exchange within 14 days</span></li></ul>
+</div></section>
+
+<section class="sec" id="shop"><div class="in">
+  <h2><span class="a">الكولكشن</span><span class="e">The collection</span></h2>
+  <p class="lead"><span class="a">الأسعار بالجنيه المصري. اختار اللون والمقاس، وبعدين ضيف للشنطة.</span><span class="e">Prices in Egyptian pounds. Pick a colour and a size, then add to your bag.</span></p>
+  <div class="tools">
+    <div class="tabs" data-g id="tabs">
+      <button class="chip on" type="button" data-c="all"><span class="a">الكل</span><span class="e">All</span></button>
+      <button class="chip" type="button" data-c="sale"><span class="a">عروض</span><span class="e">Sale</span></button>
+      <button class="chip" type="button" data-c="t"><span class="a">تيشيرتات</span><span class="e">T-shirts</span></button>
+      <button class="chip" type="button" data-c="h"><span class="a">هوديز وتريكو</span><span class="e">Hoodies and knits</span></button>
+      <button class="chip" type="button" data-c="s"><span class="a">قمصان</span><span class="e">Shirts</span></button>
+      <button class="chip" type="button" data-c="j"><span class="a">جينز</span><span class="e">Jeans</span></button>
+      <button class="chip" type="button" data-c="d"><span class="a">فساتين</span><span class="e">Dresses</span></button>
+      <button class="chip" type="button" data-c="k"><span class="a">جواكت</span><span class="e">Jackets</span></button>
+    </div>
+    <label class="sort"><span><span class="a">ترتيب</span><span class="e">Sort</span></span><select id="sort"><option value="0"></option><option value="1"></option><option value="2"></option></select></label>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="menu" id="items">
+    <article class="item" data-c="t" data-id="0"><div class="ph"><img src="../img/c-tee-white.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot"><span class="a">الأكثر طلباً</span><span class="e">Best seller</span></span></div><div class="b"><h3><span class="a">تيشيرت قطن كلاسيك</span><span class="e">Classic cotton tee</span></h3><small><span class="a">قطن مصري ١٠٠٪، قصة مستقيمة.</span><span class="e">100% Egyptian cotton, regular fit.</span></small><div class="p">349 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="wht" style="--s:#f4f2ec" aria-label="White"></button><button type="button" class="sw" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><button type="button" class="sw" data-k="gry" style="--s:#9a9ca0" aria-label="Grey"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="t" data-id="1" data-sale><div class="ph"><img src="../img/c-tee-duo.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot off"><span class="a">خصم</span><span class="e">Sale</span></span></div><div class="b"><h3><span class="a">تيشيرت أوفر سايز، قطعتين</span><span class="e">Oversized tee, 2-pack</span></h3><small><span class="a">قطعتين بسعر خاص، قماش تقيل.</span><span class="e">Two for a special price, heavy fabric.</span></small><div class="p">599 <span><span class="a">ج.م</span><span class="e">EGP</span></span><s>698</s></div><div class="sws"><button type="button" class="sw on" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><button type="button" class="sw" data-k="mnt" style="--s:#a9dcc7" aria-label="Mint"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL" disabled>XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="t" data-id="2"><div class="ph"><img src="../img/c-tee-pack.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">تيشيرت يومي</span><span class="e">Everyday tee</span></h3><small><span class="a">٦ ألوان، ناعم ومريح كل يوم.</span><span class="e">Six colours, soft for every day.</span></small><div class="p">299 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="red" style="--s:#c23a32" aria-label="Red"></button><button type="button" class="sw" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><button type="button" class="sw" data-k="wht" style="--s:#f4f2ec" aria-label="White"></button><button type="button" class="sw" data-k="nvy" style="--s:#22304f" aria-label="Navy"></button><button type="button" class="sw" data-k="mrn" style="--s:#6e2232" aria-label="Maroon"></button><button type="button" class="sw" data-k="ylw" style="--s:#e8c24a" aria-label="Yellow"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="h" data-id="3"><div class="ph"><img src="../img/c-hoodie-black.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot"><span class="a">الأكثر طلباً</span><span class="e">Best seller</span></span></div><div class="b"><h3><span class="a">هودي تقيل أسود</span><span class="e">Heavyweight hoodie</span></h3><small><span class="a">قطن مبطن من جوه، جيب كنغر.</span><span class="e">Brushed cotton fleece, kangaroo pocket.</span></small><div class="p">849 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><button type="button" class="sw" data-k="gry" style="--s:#9a9ca0" aria-label="Grey"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL" disabled>XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="h" data-id="4"><div class="ph"><img src="../img/c-hoodie-white.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">هودي فليس أوف وايت</span><span class="e">Fleece hoodie</span></h3><small><span class="a">فليس دافي لأيام الشتا.</span><span class="e">Warm fleece for winter days.</span></small><div class="p">749 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="ofw" style="--s:#ece5d6" aria-label="Off-white"></button><button type="button" class="sw" data-k="gry" style="--s:#9a9ca0" aria-label="Grey"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="h" data-id="5"><div class="ph"><img src="../img/c-hoodie-brown.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot"><span class="a">جديد</span><span class="e">New</span></span></div><div class="b"><h3><span class="a">هودي طوبي</span><span class="e">Rust hoodie</span></h3><small><span class="a">لون دافي وقصة واسعة شوية.</span><span class="e">A warm colour and a relaxed fit.</span></small><div class="p">749 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="rst" style="--s:#a4502c" aria-label="Rust"></button><button type="button" class="sw" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="h" data-id="6"><div class="ph"><img src="../img/c-hoodie-teal.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">هودي تركواز</span><span class="e">Teal hoodie</span></h3><small><span class="a">قطن ناعم وكابيشون مبطن.</span><span class="e">Soft cotton, lined hood.</span></small><div class="p">799 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="tea" style="--s:#2f8c8c" aria-label="Teal"></button><button type="button" class="sw" data-k="nvy" style="--s:#22304f" aria-label="Navy"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="h" data-id="7"><div class="ph"><img src="../img/c-hoodie-red.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">هودي أحمر قصير</span><span class="e">Cropped red hoodie</span></h3><small><span class="a">قصة قصيرة، شكلها حلو مع الجينز العالي.</span><span class="e">Cropped cut, made for high-waist jeans.</span></small><div class="p">699 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="red" style="--s:#c23a32" aria-label="Red"></button><button type="button" class="sw" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="XS">XS</button><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="h" data-id="8" data-sale><div class="ph"><img src="../img/c-hoodie-pink.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot off"><span class="a">خصم</span><span class="e">Sale</span></span></div><div class="b"><h3><span class="a">هودي بمبي</span><span class="e">Pink hoodie</span></h3><small><span class="a">ناعم وخفيف، ينفع للخروج والبيت.</span><span class="e">Soft and light, for out or at home.</span></small><div class="p">699 <span><span class="a">ج.م</span><span class="e">EGP</span></span><s>849</s></div><div class="sws"><button type="button" class="sw on" data-k="pnk" style="--s:#e7a3b8" aria-label="Pink"></button><button type="button" class="sw" data-k="gry" style="--s:#9a9ca0" aria-label="Grey"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="XS" disabled>XS</button><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="h" data-id="9"><div class="ph"><img src="../img/c-knit-tan.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">بلوفر تريكو بيج</span><span class="e">Tan knit sweater</span></h3><small><span class="a">تريكو سميك، ياقة مدورة.</span><span class="e">Chunky knit, crew neck.</span></small><div class="p">899 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="tan" style="--s:#c8a47a" aria-label="Tan"></button><button type="button" class="sw" data-k="ofw" style="--s:#ece5d6" aria-label="Off-white"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="h" data-id="10"><div class="ph"><img src="../img/c-sweat-white.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">سويتشيرت أبيض</span><span class="e">Crew sweatshirt</span></h3><small><span class="a">سويتشيرت بسيط يمشي مع كل حاجة.</span><span class="e">A simple sweatshirt that goes with everything.</span></small><div class="p">599 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="wht" style="--s:#f4f2ec" aria-label="White"></button><button type="button" class="sw" data-k="gry" style="--s:#9a9ca0" aria-label="Grey"></button><button type="button" class="sw" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="s" data-id="11"><div class="ph"><img src="../img/c-shirt-linen.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">قميص كتان</span><span class="e">Linen shirt</span></h3><small><span class="a">كتان خفيف، مناسب للصيف والسفر.</span><span class="e">Light linen for summer and travel.</span></small><div class="p">699 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="ofw" style="--s:#ece5d6" aria-label="Off-white"></button><button type="button" class="sw" data-k="sky" style="--s:#a9c9e6" aria-label="Sky blue"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="s" data-id="12"><div class="ph"><img src="../img/c-shirt-navy.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">قميص كاروهات كحلي</span><span class="e">Navy check shirt</span></h3><small><span class="a">قطن مريح، زراير كاملة.</span><span class="e">Soft cotton, full button front.</span></small><div class="p">549 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="nvy" style="--s:#22304f" aria-label="Navy"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="s" data-id="13" data-sale><div class="ph"><img src="../img/c-shirt-red.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot off"><span class="a">خصم</span><span class="e">Sale</span></span></div><div class="b"><h3><span class="a">قميص فلانيل أحمر</span><span class="e">Red flannel shirt</span></h3><small><span class="a">فلانيل دافي، ينفع يتلبس جاكيت خفيف.</span><span class="e">Warm flannel that works as a light layer.</span></small><div class="p">599 <span><span class="a">ج.م</span><span class="e">EGP</span></span><s>699</s></div><div class="sws"><button type="button" class="sw on" data-k="red" style="--s:#c23a32" aria-label="Red"></button><button type="button" class="sw" data-k="nvy" style="--s:#22304f" aria-label="Navy"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S" disabled>S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="s" data-id="14"><div class="ph"><img src="../img/c-overshirt.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot"><span class="a">جديد</span><span class="e">New</span></span></div><div class="b"><h3><span class="a">أوفر شيرت زيتي</span><span class="e">Utility overshirt</span></h3><small><span class="a">قماش تقيل وجيبين على الصدر.</span><span class="e">Heavy fabric with two chest pockets.</span></small><div class="p">899 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="olv" style="--s:#5d6b3f" aria-label="Olive"></button><button type="button" class="sw" data-k="tan" style="--s:#c8a47a" aria-label="Tan"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="j" data-id="15"><div class="ph"><img src="../img/c-jeans-straight.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot"><span class="a">الأكثر طلباً</span><span class="e">Best seller</span></span></div><div class="b"><h3><span class="a">جينز ستريت</span><span class="e">Straight jeans</span></h3><small><span class="a">قصة مستقيمة، جينز قطن تقيل.</span><span class="e">Straight leg, heavy cotton denim.</span></small><div class="p">849 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="mbl" style="--s:#5f7fa6" aria-label="Mid wash"></button><button type="button" class="sw" data-k="dbl" style="--s:#2f4466" aria-label="Dark wash"></button><em class="cn"></em></div><div class="zs w6"><button type="button" class="z" data-s="28">28</button><button type="button" class="z" data-s="30">30</button><button type="button" class="z" data-s="32">32</button><button type="button" class="z" data-s="34">34</button><button type="button" class="z" data-s="36">36</button><button type="button" class="z" data-s="38">38</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="j" data-id="16"><div class="ph"><img src="../img/c-jeans-lay.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">جينز ريلاكس</span><span class="e">Relaxed jeans</span></h3><small><span class="a">قصة واسعة ومريحة، لونين.</span><span class="e">Loose and comfortable, two washes.</span></small><div class="p">799 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="lbl" style="--s:#9db8d4" aria-label="Light wash"></button><button type="button" class="sw" data-k="dbl" style="--s:#2f4466" aria-label="Dark wash"></button><em class="cn"></em></div><div class="zs w6"><button type="button" class="z" data-s="28">28</button><button type="button" class="z" data-s="30">30</button><button type="button" class="z" data-s="32">32</button><button type="button" class="z" data-s="34">34</button><button type="button" class="z" data-s="36">36</button><button type="button" class="z" data-s="38" disabled>38</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="j" data-id="17" data-sale><div class="ph"><img src="../img/c-jeans-stack.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot off"><span class="a">خصم</span><span class="e">Sale</span></span></div><div class="b"><h3><span class="a">جينز سليم</span><span class="e">Slim jeans</span></h3><small><span class="a">سليم فيت وفيه ليكرا خفيفة.</span><span class="e">Slim fit with a little stretch.</span></small><div class="p">749 <span><span class="a">ج.م</span><span class="e">EGP</span></span><s>899</s></div><div class="sws"><button type="button" class="sw on" data-k="dbl" style="--s:#2f4466" aria-label="Dark wash"></button><button type="button" class="sw" data-k="mbl" style="--s:#5f7fa6" aria-label="Mid wash"></button><button type="button" class="sw" data-k="lbl" style="--s:#9db8d4" aria-label="Light wash"></button><button type="button" class="sw" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><em class="cn"></em></div><div class="zs w6"><button type="button" class="z" data-s="28">28</button><button type="button" class="z" data-s="30">30</button><button type="button" class="z" data-s="32">32</button><button type="button" class="z" data-s="34">34</button><button type="button" class="z" data-s="36">36</button><button type="button" class="z" data-s="38">38</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="d" data-id="18"><div class="ph"><img src="../img/c-dress-orange.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot"><span class="a">جديد</span><span class="e">New</span></span></div><div class="b"><h3><span class="a">فستان كم منفوخ</span><span class="e">Puff-sleeve dress</span></h3><small><span class="a">فستان قصير بكم منفوخ ولون مبهج.</span><span class="e">Short dress with puff sleeves in a bright colour.</span></small><div class="p">999 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="org" style="--s:#e0742e" aria-label="Orange"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="XS">XS</button><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="d" data-id="19"><div class="ph"><img src="../img/c-dress-lace.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">فستان دانتيل</span><span class="e">Lace slip dress</span></h3><small><span class="a">دانتيل ناعم وحمالات رفيعة.</span><span class="e">Soft lace with thin straps.</span></small><div class="p">1,099 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><button type="button" class="sw" data-k="ofw" style="--s:#ece5d6" aria-label="Off-white"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="XS">XS</button><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL" disabled>XL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="d" data-id="20"><div class="ph"><img src="../img/c-dress-midi.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">فستان ميدي أبيض</span><span class="e">White midi dress</span></h3><small><span class="a">طول ميدي، قطن خفيف للصيف.</span><span class="e">Midi length, light summer cotton.</span></small><div class="p">949 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="wht" style="--s:#f4f2ec" aria-label="White"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="XS">XS</button><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="d" data-id="21" data-sale><div class="ph"><img src="../img/c-playsuit.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot off"><span class="a">خصم</span><span class="e">Sale</span></span></div><div class="b"><h3><span class="a">جمبسوت قصير</span><span class="e">Terry playsuit</span></h3><small><span class="a">قماش تيري ناعم، للبحر والخروج.</span><span class="e">Soft terry, for the beach or a day out.</span></small><div class="p">649 <span><span class="a">ج.م</span><span class="e">EGP</span></span><s>799</s></div><div class="sws"><button type="button" class="sw on" data-k="grn" style="--s:#5e8f5a" aria-label="Green"></button><button type="button" class="sw" data-k="ofw" style="--s:#ece5d6" aria-label="Off-white"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="XS">XS</button><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="k" data-id="22"><div class="ph"><img src="../img/c-bomber.jpg" alt="" loading="lazy" width="480" height="600"></div><div class="b"><h3><span class="a">جاكيت بومبر</span><span class="e">Bomber jacket</span></h3><small><span class="a">بطانة خفيفة وأساور ريب.</span><span class="e">Light lining and ribbed cuffs.</span></small><div class="p">1,299 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="rst" style="--s:#a4502c" aria-label="Rust"></button><button type="button" class="sw" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="k" data-id="23"><div class="ph"><img src="../img/c-denim.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot"><span class="a">الأكثر طلباً</span><span class="e">Best seller</span></span></div><div class="b"><h3><span class="a">جاكيت جينز فرو</span><span class="e">Sherpa denim jacket</span></h3><small><span class="a">جينز من برا وفرو دافي من جوه.</span><span class="e">Denim outside, warm sherpa inside.</span></small><div class="p">1,499 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="mbl" style="--s:#5f7fa6" aria-label="Mid wash"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL" disabled>XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+    <article class="item" data-c="k" data-id="24"><div class="ph"><img src="../img/c-leather.jpg" alt="" loading="lazy" width="480" height="600"><span class="hot"><span class="a">جديد</span><span class="e">New</span></span></div><div class="b"><h3><span class="a">جاكيت جلد بني</span><span class="e">Brown leather jacket</span></h3><small><span class="a">جلد طبيعي، قصة كلاسيك.</span><span class="e">Real leather, a classic cut.</span></small><div class="p">2,499 <span><span class="a">ج.م</span><span class="e">EGP</span></span></div><div class="sws"><button type="button" class="sw on" data-k="brn" style="--s:#6b4429" aria-label="Brown"></button><button type="button" class="sw" data-k="blk" style="--s:#1d1d1f" aria-label="Black"></button><em class="cn"></em></div><div class="zs"><button type="button" class="z" data-s="S">S</button><button type="button" class="z" data-s="M">M</button><button type="button" class="z" data-s="L">L</button><button type="button" class="z" data-s="XL">XL</button><button type="button" class="z" data-s="XXL">XXL</button></div><button class="add" type="button"><span class="a">أضف للشنطة</span><span class="e">Add to bag</span></button></div></article>
+  </div>
+</div></section>
+
+<section class="sec t" id="sizes"><div class="in">
+  <h2><span class="a">دليل المقاسات</span><span class="e">Size guide</span></h2>
+  <p class="lead"><span class="a">قيس صدرك أو وسطك بالمازورة وقارن بالجدول. لو بين مقاسين، خد الأكبر.</span><span class="e">Measure your chest or waist with a tape and compare. If you are between two sizes, take the bigger one.</span></p>
+  <h3 class="h3s"><span class="a">تيشيرتات وهوديز وقمصان وجواكت (بالسنتيمتر)</span><span class="e">Tops, hoodies, shirts and jackets (cm)</span></h3>
+  <div class="guide"><table>
+    <tr><th><span class="a">المقاس</span><span class="e">Size</span></th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr>
+    <tr><td><span class="a">الصدر</span><span class="e">Chest</span></td><td>96</td><td>102</td><td>108</td><td>114</td><td>120</td></tr>
+    <tr><td><span class="a">الطول</span><span class="e">Length</span></td><td>68</td><td>70</td><td>72</td><td>74</td><td>76</td></tr>
+  </table></div>
+  <h3 class="h3s"><span class="a">فساتين (بالسنتيمتر)</span><span class="e">Dresses (cm)</span></h3>
+  <div class="guide"><table>
+    <tr><th><span class="a">المقاس</span><span class="e">Size</span></th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th></tr>
+    <tr><td><span class="a">الصدر</span><span class="e">Bust</span></td><td>80</td><td>86</td><td>92</td><td>98</td><td>104</td></tr>
+    <tr><td><span class="a">الوسط</span><span class="e">Waist</span></td><td>62</td><td>68</td><td>74</td><td>80</td><td>86</td></tr>
+  </table></div>
+  <h3 class="h3s"><span class="a">جينز</span><span class="e">Jeans</span></h3>
+  <p><span class="a">مقاس الجينز هو مقاس الوسط بالبوصة: ٣٠ يعني حوالي ٧٦ سم، و٣٢ حوالي ٨١ سم، و٣٤ حوالي ٨٦ سم.</span><span class="e">Jeans sizes are the waist in inches: 30 is about 76 cm, 32 about 81 cm and 34 about 86 cm.</span></p>
+</div></section>
+
+<section class="sec" id="owner"><div class="in">
+  <span class="tag"><span class="a">لصاحب البراند</span><span class="e">For the owner</span></span>
+  <h2><span class="a">الطلبات والمخزون قدامك في صفحة واحدة</span><span class="e">Orders and stock on one page</span></h2>
+  <p class="lead"><span class="a">ده شكل الصفحة اللي صاحب البراند بيفتحها من موبايله: الطلبات، والمقاسات اللي قربت تخلص. الأرقام هنا مثال.</span><span class="e">This is the page the owner opens on their phone: orders, and the sizes running low. The numbers here are an example.</span></p>
+  <div class="dash">
+    <div class="kpi"><b>24</b><span><span class="a">طلب النهارده</span><span class="e">Orders today</span></span></div>
+    <div class="kpi"><b>9</b><span><span class="a">مستني الشحن</span><span class="e">Waiting to ship</span></span></div>
+    <div class="kpi"><b>M</b><span><span class="a">المقاس الأكثر طلباً</span><span class="e">Most ordered size</span></span></div>
+    <div class="kpi"><b>3</b><span><span class="a">مقاسات قربت تخلص</span><span class="e">Sizes running low</span></span></div>
+  </div>
+  <div class="orders">
+    <div><b>#2318</b><span><span class="a">هودي تقيل أسود L + جينز ستريت 32 · مدينة نصر</span><span class="e">Heavyweight hoodie L + straight jeans 32 · Nasr City</span></span><span class="st"><span class="a">بيتجهز</span><span class="e">Packing</span></span></div>
+    <div><b>#2317</b><span><span class="a">فستان كم منفوخ M · سموحة، إسكندرية</span><span class="e">Puff-sleeve dress M · Smouha, Alexandria</span></span><span class="st ok"><span class="a">اتشحن</span><span class="e">Shipped</span></span></div>
+    <div><b>#2316</b><span><span class="a">٢ تيشيرت يومي XL · المعادي</span><span class="e">2 everyday tees XL · Maadi</span></span><span class="st ok"><span class="a">اتسلم</span><span class="e">Delivered</span></span></div>
+    <div><b><span class="a">مخزون</span><span class="e">Stock</span></b><span><span class="a">هودي تقيل أسود مقاس L: فاضل ٣ قطع</span><span class="e">Heavyweight hoodie, size L: 3 left</span></span><span class="st low"><span class="a">قرب يخلص</span><span class="e">Running low</span></span></div>
+  </div>
+</div></section>
+
+<section class="sec t" id="help"><div class="in">
+  <h2><span class="a">التوصيل والدفع والاستبدال</span><span class="e">Delivery, payment and exchange</span></h2>
+  <div class="perks">
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><div><b><span class="a">توصيل لكل مصر</span><span class="e">Delivery across Egypt</span></b><span><span class="a">القاهرة والجيزة ٦٠ ج، إسكندرية ٥٠ ج، باقي المحافظات ٨٠ ج. مجاني فوق ١٬٥٠٠ ج.</span><span class="e">Cairo and Giza 60 EGP, Alexandria 50 EGP, other governorates 80 EGP. Free over 1,500 EGP.</span></span></div></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><div><b><span class="a">ادفع زي ما يريحك</span><span class="e">Pay your way</span></b><span><span class="a">كاش عند الاستلام، أو كارت فيزا وماستركارد، أو إنستاباي.</span><span class="e">Cash on delivery, a Visa or Mastercard card, or InstaPay.</span></span></div></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg><div><b><span class="a">استبدال خلال ١٤ يوم</span><span class="e">Exchange within 14 days</span></b><span><span class="a">المقاس مش مظبوط؟ كلمنا بعد الاستلام ونبدله.</span><span class="e">Wrong size? Tell us after delivery and we swap it.</span></span></div></div>
+  </div>
+  <div style="margin-top:22px">
+    <details><summary><span class="a">الطلب بيوصل إمتى؟</span><span class="e">When does my order arrive?</span></summary><p><span class="a">القاهرة والإسكندرية من ٢ لـ ٤ أيام، وباقي المحافظات من ٣ لـ ٦ أيام.</span><span class="e">Cairo and Alexandria in 2 to 4 days, other governorates in 3 to 6 days.</span></p></details>
+    <details><summary><span class="a">ينفع أقيس قبل ما أدفع؟</span><span class="e">Can I try it on before paying?</span></summary><p><span class="a">أيوه، تقدر تقيس قدام المندوب، ولو المقاس مش مظبوط ترجعه معاه.</span><span class="e">Yes, you can try it on with the courier there, and hand it back if the size is wrong.</span></p></details>
+    <details><summary><span class="a">الألوان زي الصور بالظبط؟</span><span class="e">Are the colours exactly like the photos?</span></summary><p><span class="a">بنصور في نور طبيعي، بس ممكن اللون يختلف شوية حسب شاشتك.</span><span class="e">We shoot in daylight, but colours can look a little different on your screen.</span></p></details>
+  </div>
+</div></section>
+
+<footer><div class="in"><span><span class="a">قطن ستوديو · نموذج تجريبي</span><span class="e">Qotn Studio · demo</span></span><span><span class="a">الموقع من تصميم يحيى سالم</span><span class="e">Site by Yehia Salem</span></span></div></footer>
+
+<button class="bar" type="button" id="bar"><span class="n" id="cnt">0</span><span><span class="a">شوف الشنطة</span><span class="e">View your bag</span></span><span class="t" id="tot">0</span></button>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><div class="box">
+  <div class="steps" id="steps"><span class="on"><span class="a">الشنطة</span><span class="e">Bag</span></span><span><span class="a">البيانات والدفع</span><span class="e">Details and payment</span></span><span><span class="a">تم</span><span class="e">Done</span></span></div>
+  <button class="x" type="button" id="close" aria-label="Close">×</button>
+  <div class="pane" id="p1">
+    <h3 id="sh"><span class="a">شنطتك</span><span class="e">Your bag</span></h3>
+    <div class="lines" id="lines"></div>
+    <div class="free" id="free"></div><div class="meter"><i id="meter"></i></div>
+    <div class="sum"><div><span><span class="a">المنتجات</span><span class="e">Items</span></span><span id="sub"></span></div><div><span><span class="a">التوصيل</span><span class="e">Delivery</span></span><span class="soft"><span class="a">بيتحدد حسب المحافظة</span><span class="e">Set by governorate next</span></span></div></div>
+    <div class="ctas"><button class="btn f" type="button" id="go"><span class="a">كمّل الطلب</span><span class="e">Continue to checkout</span></button><button class="btn" type="button" id="more"><span class="a">كمّل تسوق</span><span class="e">Keep shopping</span></button></div>
+  </div>
+  <form class="pane" id="p2" novalidate hidden>
+    <button class="back" type="button" id="back"><span class="a">→ رجوع للشنطة</span><span class="e">← Back to bag</span></button>
+    <h3><span class="a">بيانات التوصيل</span><span class="e">Delivery details</span></h3>
+    <label class="f" for="nm"><span class="a">الاسم بالكامل</span><span class="e">Full name</span></label>
+    <input class="f" id="nm" autocomplete="name" required>
+    <span class="err"><span class="a">اكتب اسمك</span><span class="e">Enter your name</span></span>
+    <label class="f" for="ph"><span class="a">رقم الموبايل</span><span class="e">Mobile number</span> <small><span class="a">بنكلمك قبل ما نوصل</span><span class="e">We call before we arrive</span></small></label>
+    <input class="f" id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" required>
+    <span class="err"><span class="a">اكتب رقم موبايل مصري من ١١ رقم</span><span class="e">Enter an 11-digit Egyptian mobile number</span></span>
+    <label class="f" for="city"><span class="a">المحافظة</span><span class="e">Governorate</span></label>
+    <select class="f" id="city"><option value="60"></option><option value="50"></option><option value="80"></option></select>
+    <label class="f" for="ar"><span class="a">المنطقة</span><span class="e">Area</span></label>
+    <input class="f" id="ar" autocomplete="address-level3" required>
+    <span class="err"><span class="a">اكتب المنطقة</span><span class="e">Enter your area</span></span>
+    <label class="f" for="ad"><span class="a">العنوان بالتفصيل</span><span class="e">Full address</span></label>
+    <input class="f" id="ad" autocomplete="street-address" required>
+    <span class="err"><span class="a">اكتب الشارع ورقم العمارة</span><span class="e">Enter the street and building</span></span>
+    <label class="f" for="nt"><span class="a">ملاحظات للمندوب (اختياري)</span><span class="e">Notes for the courier (optional)</span></label>
+    <input class="f" id="nt">
+    <h4><span class="a">طريقة الدفع</span><span class="e">Payment</span></h4>
+    <div class="pays">
+      <label class="pay"><input type="radio" name="pay" value="0" checked><span><b><span class="a">كاش عند الاستلام</span><span class="e">Cash on delivery</span></b><small><span class="a">تقدر تقيس قبل ما تدفع</span><span class="e">You can try it on before you pay</span></small></span></label>
+      <label class="pay"><input type="radio" name="pay" value="1"><span><b><span class="a">كارت فيزا أو ماستركارد</span><span class="e">Visa or Mastercard</span></b><small><span class="a">بتدفع في صفحة دفع آمنة بعد تأكيد الطلب</span><span class="e">You pay on a secure payment page after you confirm</span></small></span></label>
+      <label class="pay"><input type="radio" name="pay" value="2"><span><b><span class="a">إنستاباي</span><span class="e">InstaPay</span></b><small><span class="a">بنبعتلك بيانات التحويل في رسالة، ونشحن بعد الدفع</span><span class="e">We text you the transfer details and ship once paid</span></small></span></label>
+    </div>
+    <div class="sum"><div><span><span class="a">المنتجات</span><span class="e">Items</span></span><span id="sub2"></span></div><div><span><span class="a">التوصيل</span><span class="e">Delivery</span></span><span id="ship"></span></div><div class="tt"><span><span class="a">الإجمالي</span><span class="e">Total</span></span><span id="gt"></span></div></div>
+    <button class="btn f wide" type="submit" id="place"></button>
+    <p class="fine"><span class="a">ده متجر تجريبي، فمفيش طلب حقيقي بيتبعت ولا فلوس بتتدفع.</span><span class="e">This is a demo store, so no real order is sent and nothing is charged.</span></p>
+  </form>
+  <div class="pane done" id="p3" hidden>
+    <div class="okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3><span class="a">طلبك اتأكد</span><span class="e">Your order is confirmed</span></h3>
+    <p class="onum"><span><span class="a">رقم الطلب</span><span class="e">Order number</span></span> <b id="onum" dir="ltr"></b></p>
+    <p id="omsg"></p>
+    <div class="track"><span class="on"><span class="a">اتأكد</span><span class="e">Confirmed</span></span><span><span class="a">بيتجهز</span><span class="e">Packing</span></span><span><span class="a">اتشحن</span><span class="e">Shipped</span></span><span><span class="a">وصل</span><span class="e">Delivered</span></span></div>
+    <div class="olines" id="olines"></div>
+    <div class="sum"><div><span><span class="a">المنتجات</span><span class="e">Items</span></span><span id="osub"></span></div><div><span><span class="a">التوصيل</span><span class="e">Delivery</span></span><span id="oship"></span></div><div class="tt"><span><span class="a">الإجمالي</span><span class="e">Total</span></span><span id="ogt"></span></div><div><span><span class="a">الدفع</span><span class="e">Payment</span></span><span id="opay"></span></div></div>
+    <div class="ctas"><button class="btn f" type="button" id="done"><span class="a">كمّل تسوق</span><span class="e">Continue shopping</span></button></div>
+  </div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+var R=document.documentElement,K='ys-biz-lang';
+function set(l){R.dataset.l=l;R.lang=l;R.dir=l=='en'?'ltr':'rtl';try{localStorage.setItem(K,l)}catch(e){}var b=document.getElementById('lang');if(b)b.textContent=l=='en'?'ع':'EN'}
+var s;try{s=localStorage.getItem(K)}catch(e){}set(location.hash=='#en'?'en':(s||'ar'));
+document.getElementById('lang').onclick=function(){set(R.dataset.l=='en'?'ar':'en')};
+var t=document.getElementById('toast'),tm;
+window.say=function(ar,en){t.textContent=R.dataset.l=='en'?en:ar;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},3600)};
+window.en=function(){return R.dataset.l=='en'};
+document.querySelectorAll('[data-g]').forEach(function(g){g.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c||!g.contains(c))return;g.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');g.dispatchEvent(new Event('pick'))})});
+document.querySelectorAll('.mmap').forEach(function(m){var z=1,mz=m.querySelector('.mz');
+ m.querySelector('.zoom').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;z=Math.min(1.6,Math.max(1,z+0.3*b.dataset.z));mz.style.transform='scale('+z+')'});
+ m.querySelector('.gm').addEventListener('click',function(){say(m.dataset.tipAr,m.dataset.tipEn)})});
+})();
+
+(function(){
+var D={"n": [ ["تيشيرت قطن كلاسيك", "Classic cotton tee"], ["تيشيرت أوفر سايز، قطعتين", "Oversized tee, 2-pack"], ["تيشيرت يومي", "Everyday tee"], ["هودي تقيل أسود", "Heavyweight hoodie"], ["هودي فليس أوف وايت", "Fleece hoodie"], ["هودي طوبي", "Rust hoodie"], ["هودي تركواز", "Teal hoodie"], ["هودي أحمر قصير", "Cropped red hoodie"], ["هودي بمبي", "Pink hoodie"], ["بلوفر تريكو بيج", "Tan knit sweater"], ["سويتشيرت أبيض", "Crew sweatshirt"], ["قميص كتان", "Linen shirt"], ["قميص كاروهات كحلي", "Navy check shirt"], ["قميص فلانيل أحمر", "Red flannel shirt"], ["أوفر شيرت زيتي", "Utility overshirt"], ["جينز ستريت", "Straight jeans"], ["جينز ريلاكس", "Relaxed jeans"], ["جينز سليم", "Slim jeans"], ["فستان كم منفوخ", "Puff-sleeve dress"], ["فستان دانتيل", "Lace slip dress"], ["فستان ميدي أبيض", "White midi dress"], ["جمبسوت قصير", "Terry playsuit"], ["جاكيت بومبر", "Bomber jacket"], ["جاكيت جينز فرو", "Sherpa denim jacket"], ["جاكيت جلد بني", "Brown leather jacket"] ], "p": [349, 599, 299, 849, 749, 749, 799, 699, 699, 899, 599, 699, 549, 599, 899, 849, 799, 749, 999, 1099, 949, 649, 1299, 1499, 2499], "c": {"wht": ["أبيض", "White"], "blk": ["أسود", "Black"], "gry": ["رمادي", "Grey"], "mnt": ["نعناعي", "Mint"], "red": ["أحمر", "Red"], "nvy": ["كحلي", "Navy"], "mrn": ["نبيتي", "Maroon"], "ylw": ["أصفر", "Yellow"], "ofw": ["أوف وايت", "Off-white"], "rst": ["طوبي", "Rust"], "tea": ["تركواز", "Teal"], "pnk": ["بمبي", "Pink"], "tan": ["بيج", "Tan"], "olv": ["زيتي", "Olive"], "lbl": ["جينز فاتح", "Light wash"], "dbl": ["جينز غامق", "Dark wash"], "mbl": ["جينز متوسط", "Mid wash"], "org": ["برتقالي", "Orange"], "grn": ["أخضر", "Green"], "brn": ["بني", "Brown"], "sky": ["لبني", "Sky blue"]}};
+var bag=[],FREE=1500,R=document.documentElement,last=null;
+var bar=document.getElementById('bar'),sheet=document.getElementById('sheet'),items=[].slice.call(document.querySelectorAll('.item'));
+var SORT=[ ['المقترح','Recommended'],['السعر: من الأقل','Price: low to high'],['السعر: من الأعلى','Price: high to low'] ];
+var CITY=[ ['القاهرة والجيزة (٦٠ ج)','Cairo and Giza (60 EGP)'],['الإسكندرية (٥٠ ج)','Alexandria (50 EGP)'],['محافظة تانية (٨٠ ج)','Another governorate (80 EGP)'] ];
+var CN=[ ['القاهرة أو الجيزة','Cairo or Giza'],['الإسكندرية','Alexandria'],['',''] ];
+var PAY=[ ['كاش عند الاستلام','Cash on delivery'],['كارت (صفحة دفع آمنة)','Card (secure payment page)'],['إنستاباي','InstaPay'] ];
+var AD='٠١٢٣٤٥٦٧٨٩';
+function $(id){return document.getElementById(id)}
+function L(){return en()?1:0}
+function cur(n){return n.toLocaleString('en-US')+(en()?' EGP':' ج.م')}
+function num(s){return String(s).replace(/[٠-٩]/g,function(d){return AD.indexOf(d)})}
+function opts(id,a){var o=$(id).options;for(var i=0;i<o.length;i++)o[i].textContent=a[i][L()]}
+function count(){var n=items.filter(function(it){return !it.hidden}).length;$('count').textContent=en()?n+' pieces':n+' قطعة'}
+function names(){items.forEach(function(it){var s=it.querySelector('.sw.on');it.querySelector('.cn').textContent=D.c[s.dataset.k][L()]})}
+function save(){try{localStorage.setItem('qotn-bag',JSON.stringify(bag))}catch(e){}}
+try{var sv=JSON.parse(localStorage.getItem('qotn-bag')||'[]');if(Array.isArray(sv))bag=sv.filter(function(x){return x&&D.p[x.i]!=null&&D.c[x.k]&&x.q>0})}catch(e){}
+function subt(){var t=0;bag.forEach(function(x){t+=x.q*D.p[x.i]});return t}
+function fee(sub){return sub>=FREE?0:+$('city').value}
+function draw(){var n=0,t=subt();bag.forEach(function(x){n+=x.q});
+ $('cnt').textContent=n;$('tot').textContent=cur(t);bar.classList.toggle('show',n>0&&!sheet.classList.contains('open'));
+ opts('sort',SORT);opts('city',CITY);names();count();if(sheet.classList.contains('open')){fill();if(last)done()}save();return t}
+$('items').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var it=b.closest('.item');
+ if(b.classList.contains('sw')){it.querySelectorAll('.sw').forEach(function(x){x.classList.toggle('on',x===b)});names();return}
+ if(b.classList.contains('z')){it.querySelectorAll('.z').forEach(function(x){x.classList.toggle('on',x===b)});it.querySelector('.zs').classList.remove('ask');return}
+ if(b.classList.contains('add')){var z=it.querySelector('.z.on'),zs=it.querySelector('.zs');
+  if(!z){zs.classList.add('ask');b.classList.remove('ask');void b.offsetWidth;b.classList.add('ask');say('اختار المقاس الأول','Pick a size first');return}
+  var i=+it.dataset.id,k=it.querySelector('.sw.on').dataset.k,s=z.dataset.s,f=null;
+  bag.forEach(function(x){if(x.i==i&&x.k==k&&x.s==s)f=x});if(f)f.q++;else bag.push({i:i,k:k,s:s,q:1});
+  draw();say('اتضافت للشنطة ✓ مقاس '+s,'Added to your bag ✓ size '+s)}});
+function filter(){var c=document.querySelector('#tabs .on').dataset.c;items.forEach(function(it){it.hidden=!(c=='all'||it.dataset.c==c||(c=='sale'&&it.hasAttribute('data-sale')))});count()}
+$('tabs').addEventListener('pick',filter);
+$('sort').addEventListener('change',function(){var v=+this.value,box=$('items');
+ items.slice().sort(function(a,b){var i=+a.dataset.id,j=+b.dataset.id;return v==0?i-j:v==1?D.p[i]-D.p[j]:D.p[j]-D.p[i]}).forEach(function(it){box.appendChild(it)})});
+function img(i){return document.querySelector('.item[data-id="'+i+'"] img').getAttribute('src')}
+function desc(x,l){return D.c[x.k][l]+' · '+(l?'Size ':'مقاس ')+x.s}
+function fill(){var l=L(),box=$('lines'),sub=subt();box.innerHTML='';
+ bag.forEach(function(x,j){var d=document.createElement('div');d.className='line';
+  d.innerHTML='<img alt="" src="'+img(x.i)+'"><span><b></b><small></small></span><span class="qty"><button type="button" data-j="'+j+'" data-d="-1" aria-label="-">−</button><output>'+x.q+'</output><button type="button" data-j="'+j+'" data-d="1" aria-label="+">+</button></span>';
+  d.querySelector('b').textContent=D.n[x.i][l];d.querySelector('small').textContent=desc(x,l)+' · '+cur(D.p[x.i]);box.appendChild(d)});
+ var left=FREE-sub,f=fee(sub);
+ $('free').textContent=left>0?(l?'Add '+cur(left)+' more for free delivery':'ضيف بـ '+cur(left)+' كمان والتوصيل يبقى مجاني'):(l?'Free delivery unlocked':'التوصيل عليك مجاني');
+ $('meter').style.width=Math.min(100,sub/FREE*100)+'%';
+ $('sub').textContent=cur(sub);$('sub2').textContent=cur(sub);$('ship').textContent=f?cur(f):(l?'Free':'مجاني');$('gt').textContent=cur(sub+f);
+ $('place').textContent=(l?'Place order · ':'أكّد الطلب · ')+cur(sub+f)}
+function step(n){['p1','p2','p3'].forEach(function(p,i){$(p).hidden=i!=n});
+ [].forEach.call($('steps').children,function(s,i){s.classList.toggle('on',i<=n)});sheet.querySelector('.box').scrollTop=0}
+function open(){sheet.classList.add('open');bar.classList.remove('show');last=null;step(0);fill()}
+function shut(){sheet.classList.remove('open');if(last){last=null;}draw()}
+$('lines').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=bag[+b.dataset.j];x.q+=+b.dataset.d;
+ if(x.q<1)bag.splice(+b.dataset.j,1);draw();if(!bag.length)shut()});
+$('city').addEventListener('change',fill);
+bar.onclick=open;
+$('close').onclick=shut;$('more').onclick=shut;$('done').onclick=shut;
+sheet.onclick=function(e){if(e.target===sheet)shut()};
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&sheet.classList.contains('open'))shut()});
+$('go').onclick=function(){step(1);fill();setTimeout(function(){$('nm').focus()},50)};
+$('back').onclick=function(){step(0)};
+var F=['nm','ph','ar','ad'];
+F.forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad')})});
+function ok(id){var v=num($(id).value).trim();
+ if(id=='ph'){v=v.replace(/[\s-]/g,'').replace(/^\+?20(?=1)/,'0');return /^01[0125][0-9]{8}$/.test(v)?v:''}
+ return v.length>=(id=='ad'?5:2)?v:''}
+$('p2').addEventListener('submit',function(e){e.preventDefault();var bad=null,v={};
+ F.forEach(function(id){var r=ok(id);$(id).classList.toggle('bad',!r);if(!r&&!bad)bad=id;v[id]=r});
+ if(bad){$(bad).focus();say('راجع الخانات اللي باللون الأحمر','Check the fields in red');return}
+ var n=2319;try{n=+(localStorage.getItem('qotn-order')||2318)+1;localStorage.setItem('qotn-order',n)}catch(e){}
+ var sub=subt(),c=$('city').selectedIndex;
+ last={no:'QS-'+n,name:v.nm,ph:v.ph,area:v.ar,c:c,pay:+document.querySelector('input[name=pay]:checked').value,lines:bag.slice(),sub:sub,fee:fee(sub)};
+ bag=[];save();$('cnt').textContent='0';$('tot').textContent=cur(0);done();step(2)});
+function done(){var l=L(),o=last,where=o.area+(CN[o.c][l]?(l?', ':'، ')+CN[o.c][l]:''),days=o.c<2?(l?'2 to 4 days':'٢ لـ ٤ أيام'):(l?'3 to 6 days':'٣ لـ ٦ أيام');
+ $('onum').textContent=o.no;
+ $('omsg').textContent=l?'Thanks, '+o.name+'. It reaches '+where+' in '+days+', and we\'ll text '+o.ph+' when it ships.':'شكراً يا '+o.name+'. الطلب هيوصلك '+where+' في '+days+'، وهنبعتلك رسالة على '+o.ph+' أول ما يتشحن.';
+ var box=$('olines');box.innerHTML='';o.lines.forEach(function(x){var d=document.createElement('div');d.className='line';
+  d.innerHTML='<img alt="" src="'+img(x.i)+'"><span><b></b><small></small></span><span class="q"></span>';
+  d.querySelector('b').textContent=D.n[x.i][l];d.querySelector('small').textContent=desc(x,l);d.querySelector('.q').textContent=x.q+' × '+cur(D.p[x.i]);box.appendChild(d)});
+ $('osub').textContent=cur(o.sub);$('oship').textContent=o.fee?cur(o.fee):(l?'Free':'مجاني');$('ogt').textContent=cur(o.sub+o.fee);$('opay').textContent=PAY[o.pay][l]}
+$('lang').addEventListener('click',draw);
+draw();
+})();
+</script>
+</body>
+</html>

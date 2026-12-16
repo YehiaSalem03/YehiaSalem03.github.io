@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-l="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><meta name="robots" content="noindex">
+<title>Smile Dental (demo)</title>
+<link rel="icon" href="../img/ys-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/ys-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--bg:#fff;--ink:#1d1410;--soft:#6b5a50;--card:#fff;--line:#eadfd6;--tint:#fbf5f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+:root[data-l=ar] .e{display:none}:root:not([data-l=ar]) .a{display:none}
+h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(34px,6.5vw,64px);font-weight:800}
+h2{font-size:clamp(26px,4vw,40px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.in{max-width:1140px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.sec{padding-block:clamp(44px,7vw,90px)}
+.sec.t{background:var(--tint)}
+.lead{font-size:clamp(16px,2vw,19px);color:var(--soft);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.f{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 12px 26px -12px var(--c)}
+.btn.w{background:#fff;border-color:#fff;color:var(--c2)}
+/* demo strip */
+.demo{background:#0c1442;color:#fff;font-size:13.5px}
+.demo .in{display:flex;align-items:center;gap:10px;min-height:44px}
+.demo b{margin-inline-end:auto;font-weight:600}
+.demo a,.demo button{color:#fff;opacity:.9;font:600 13.5px "IBM Plex Sans Arabic",sans-serif;background:none;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;text-decoration:none;cursor:pointer;min-height:32px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Alexandria,sans-serif;text-decoration:none;margin-inline-end:auto}
+.brand i{width:36px;height:36px;border-radius:11px;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-size:17px}
+.nav{display:flex;gap:20px}.nav a{text-decoration:none;color:var(--soft);font-weight:500}
+@media(max-width:760px){.nav{display:none}}
+header .btn{min-height:42px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{position:relative;color:#fff;min-height:min(78vh,640px);display:flex;align-items:flex-end;background:var(--c2) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.35) 40%,var(--shade) 100%)}
+.hero .in{position:relative;width:100%;padding-block:clamp(40px,8vw,80px)}
+.hero .lead{color:rgba(255,255,255,.9)}
+.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.35);max-width:14em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:500}
+/* generic */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:inherit;border-radius:12px;padding:8px 14px;font:600 14.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;min-height:44px}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+input.f,select.f,textarea.f{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font:16px "IBM Plex Sans Arabic",sans-serif;background:#fff;color:inherit}
+.map{aspect-ratio:16/9;border-radius:18px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--soft);text-align:center;padding:16px;background:var(--tint)}
+.info{display:grid;gap:12px}.info div{display:flex;gap:12px;align-items:flex-start}
+.info svg{width:22px;height:22px;flex:none;color:var(--c);margin-top:3px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--c);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--soft)}
+footer{background:var(--c2);color:rgba(255,255,255,.85);padding-block:28px;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.toast{position:fixed;inset-inline:16px;bottom:24px;margin-inline:auto;max-width:440px;background:#0c1442;color:#fff;border-radius:16px;padding:14px 16px;font-size:14.5px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:none}
+.tag{display:inline-block;background:var(--tint);color:var(--c2);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.mmap{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#f2efe9;box-shadow:0 24px 44px -32px rgba(0,0,0,.45);isolation:isolate}
+@media(max-width:600px){.mmap{aspect-ratio:4/3.3}}
+.mmap .mz{position:absolute;inset:0;transition:transform .4s ease}
+.mmap .ms{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mmap .lbl{position:absolute;transform:translate(-50%,-50%);font-size:11.5px;font-weight:600;color:#6b7280;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.mmap .lbl.sea{color:#3a77a6;font-size:12.5px;text-shadow:none;font-style:italic}
+.mmap .lbl.area{font-size:13px;font-weight:700;color:#8a8f98;letter-spacing:.5px}
+.mmap .pin{position:absolute;width:32px;height:42px;transform:translate(-50%,-100%);color:var(--c);filter:drop-shadow(0 6px 5px rgba(0,0,0,.25));z-index:2}
+.mmap .pin svg{width:100%;height:100%;display:block}
+.mmap .pulse{position:absolute;left:50%;bottom:-5px;width:18px;height:8px;margin-left:-9px;border-radius:50%;background:var(--c);animation:mp 1.8s ease-out infinite}
+@keyframes mp{0%{transform:scale(.6);opacity:.55}100%{transform:scale(3.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mmap .pulse{animation:none;opacity:.3}.mmap .mz{transition:none}}
+.mmap .pcard{position:absolute;transform:translate(-50%,10px);background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 12px 26px -14px rgba(0,0,0,.4);display:grid;gap:1px;text-align:center;white-space:nowrap;z-index:2}
+.mmap .pcard b{font-size:14px;color:var(--c2)}
+.mmap .pcard small{font-size:12px;color:var(--soft)}
+.mmap .demo{position:absolute;inset-inline-start:12px;top:12px;background:rgba(255,255,255,.94);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700;color:var(--c2);z-index:3}
+.mmap .zoom{position:absolute;inset-inline-end:12px;top:12px;display:grid;background:#fff;border-radius:12px;box-shadow:0 8px 18px -10px rgba(0,0,0,.4);overflow:hidden;z-index:3}
+.mmap .zoom button{width:34px;height:34px;border:0;background:#fff;color:#333;font:700 18px/1 inherit;cursor:pointer}
+.mmap .zoom button+button{border-top:1px solid #eee}
+.mmap .gm{position:absolute;inset-inline-start:12px;bottom:12px;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;background:#fff;color:#1a5fd0;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:700;box-shadow:0 10px 22px -12px rgba(0,0,0,.45);cursor:pointer;z-index:3}
+.mmap .gm svg{width:17px;height:17px}
+
+:root{--c:#0e9aa7;--c2:#063f47;--shade:rgba(3,40,46,.9);--tint:#eefafa;--line:#cfeaec;--soft:#4f7176;--ink:#0b2a2e}
+.hero{background-image:url(../img/h-clinic.jpg)}
+.svc{display:flex;gap:14px;align-items:flex-start}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:var(--tint);color:var(--c);display:grid;place-items:center;flex:none}
+.svc .ic svg{width:26px;height:26px}
+.svc small{color:var(--soft)}
+.book{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.book{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);box-shadow:0 30px 60px -44px rgba(3,40,46,.6)}
+.day{display:flex;flex-direction:column;align-items:center;min-width:64px;line-height:1.3}
+.day small{font-weight:500;opacity:.8;font-size:12.5px}
+.sum{background:var(--tint);border-radius:18px;padding:16px;margin-top:18px;display:grid;gap:6px;font-size:15px}
+.sum b{color:var(--c2)}
+.done{display:none;text-align:center;padding:20px 6px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto 12px}
+.panel.sent form{display:none}.panel.sent .done{display:block}
+.doc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.avatar{width:120px;height:120px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;color:var(--soft);font-size:13px;text-align:center;background:#fff;padding:10px}
+@media(max-width:520px){.doc{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script data-goatcounter="https://yehiasalem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/gc.js" defer></script>
+</head>
+<body>
+<div class="demo"><div class="in"><b><span class="a">نموذج تجريبي من يحيى سالم · مش مكان حقيقي</span><span class="e">A demo by Yehia Salem · not a real place</span></b><a href="../index.html#work"><span class="a">رجوع</span><span class="e">Back</span></a><button id="lang" type="button">EN</button></div></div>
+
+<header><div class="in">
+  <a class="brand" href="#top"><i>ع</i><span><span class="a">عيادة الابتسامة</span><span class="e">Smile Dental</span></span></a>
+  <nav class="nav"><a href="#services"><span class="a">الخدمات</span><span class="e">Services</span></a><a href="#book"><span class="a">الحجز</span><span class="e">Booking</span></a><a href="#find"><span class="a">العنوان</span><span class="e">Address</span></a></nav>
+  <a class="btn f" href="#book"><span class="a">احجز ميعاد</span><span class="e">Book a visit</span></a>
+</div></header>
+
+<section class="hero" id="top"><div class="in">
+  <h1><span class="a">احجز ميعادك عند دكتور الأسنان في دقيقة</span><span class="e">Book your dentist in a minute</span></h1>
+  <p class="lead"><span class="a">اختار الخدمة واليوم والساعة، وهيوصلك تأكيد على الواتساب. من غير ما تستنى حد يرد على التليفون.</span><span class="e">Pick the service, day and time, and get a WhatsApp confirmation. No waiting for someone to pick up the phone.</span></p>
+  <div class="ctas"><a class="btn f" href="#book"><span class="a">احجز دلوقتي</span><span class="e">Book now</span></a><a class="btn" href="#services"><span class="a">الخدمات</span><span class="e">Services</span></a></div>
+  <ul class="chips"><li><span class="a">السبت للخميس، ٢ الضهر لـ ١٠ بالليل</span><span class="e">Sat to Thu, 2 PM to 10 PM</span></li><li><span class="a">كشف وتنظيف وتقويم</span><span class="e">Check-ups, cleaning, braces</span></li></ul>
+</div></section>
+
+<section class="sec" id="services"><div class="in">
+  <h2><span class="a">الخدمات</span><span class="e">Services</span></h2>
+  <p class="lead"><span class="a">المدة تقريبية، والدكتور بيحدد الخطة بعد الكشف.</span><span class="e">Times are approximate. The dentist sets the plan after the check-up.</span></p>
+  <div class="grid">
+    <div class="card svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><div><h3><span class="a">كشف وتنظيف</span><span class="e">Check-up and cleaning</span></h3><small><span class="a">حوالي ٤٥ دقيقة</span><span class="e">About 45 minutes</span></small></div></div>
+    <div class="card svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3c-2 0-3.5 1.8-3 4.5.6 3 1.4 5 2 9 .3 2 1 4.5 2.2 4.5 1.4 0 1.4-4 3.8-4s2.4 4 3.8 4c1.2 0 1.9-2.5 2.2-4.5.6-4 1.4-6 2-9C20.5 4.8 19 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg></span><div><h3><span class="a">حشو وعلاج عصب</span><span class="e">Fillings and root canals</span></h3><small><span class="a">من ساعة لساعتين</span><span class="e">One to two hours</span></small></div></div>
+    <div class="card svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></span><div><h3><span class="a">تبييض</span><span class="e">Whitening</span></h3><small><span class="a">جلسة واحدة</span><span class="e">One session</span></small></div></div>
+    <div class="card svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M6 9v6M10 9v6M14 9v6M18 9v6"/></svg></span><div><h3><span class="a">تقويم</span><span class="e">Braces</span></h3><small><span class="a">كشف أول ومتابعة شهرية</span><span class="e">First visit, then monthly</span></small></div></div>
+    <div class="card svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></span><div><h3><span class="a">أسنان الأطفال</span><span class="e">Children's dentistry</span></h3><small><span class="a">حوالي ٣٠ دقيقة</span><span class="e">About 30 minutes</span></small></div></div>
+    <div class="card svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-3 0-5 2-5 5 0 2 1 3 1 5v6a2 2 0 0 0 4 0 2 2 0 0 0 4 0v-6c0-2 1-3 1-5 0-3-2-5-5-5z"/></svg></span><div><h3><span class="a">زراعة أسنان</span><span class="e">Dental implants</span></h3><small><span class="a">كشف وأشعة، وبعدها خطة على مراحل</span><span class="e">Check-up and X-ray, then a staged plan</span></small></div></div>
+    <div class="card svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9c0-3 3-5 7-5s7 2 7 5v3c0 4-3 8-7 8s-7-4-7-8z"/><path d="M5 11h14"/></svg></span><div><h3><span class="a">تركيبات وفينير</span><span class="e">Crowns and veneers</span></h3><small><span class="a">من زيارتين لتلات زيارات</span><span class="e">Two to three visits</span></small></div></div>
+    <div class="card svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3l8 8M14 3l-6 6"/><path d="M6 13c0 4 2 8 6 8s6-4 6-8"/></svg></span><div><h3><span class="a">خلع ضرس العقل</span><span class="e">Wisdom tooth removal</span></h3><small><span class="a">حوالي ساعة، بتخدير موضعي</span><span class="e">About an hour, under local anaesthetic</span></small></div></div>
+  </div>
+</div></section>
+
+<section class="sec t" id="book"><div class="in book">
+  <div>
+    <h2><span class="a">احجز ميعادك</span><span class="e">Book your visit</span></h2>
+    <p class="lead"><span class="a">المواعيد المتاحة بتتحدث لوحدها. لما تحجز، الميعاد بيتقفل عشان محدش ياخده.</span><span class="e">Open times update by themselves. Once you book, the slot is held so no one else takes it.</span></p>
+    <div class="doc"><div class="avatar"><span class="a">صورة الدكتور هنا</span><span class="e">Dentist's photo here</span></div><div><h3><span class="a">د. اسم الدكتور</span><span class="e">Dr. Dentist's name</span></h3><p style="color:var(--soft);margin:0"><span class="a">هنا نبذة قصيرة عن الدكتور وشهاداته وسنين خبرته.</span><span class="e">A short note on the dentist, their degrees and years of practice goes here.</span></p></div></div>
+  </div>
+  <div class="panel" id="panel">
+    <form id="f">
+      <label class="f" for="sv"><span class="a">الخدمة</span><span class="e">Service</span></label>
+      <select class="f" id="sv"><option>كشف وتنظيف</option><option>حشو وعلاج عصب</option><option>تبييض</option><option>تقويم</option><option>أسنان الأطفال</option><option>زراعة أسنان</option><option>تركيبات وفينير</option><option>خلع ضرس العقل</option></select>
+      <label class="f"><span class="a">اليوم</span><span class="e">Day</span></label>
+      <div class="row" data-g id="days"></div>
+      <label class="f"><span class="a">الساعة</span><span class="e">Time</span></label>
+      <div class="row" data-g id="slots"></div>
+      <label class="f" for="nm"><span class="a">اسمك</span><span class="e">Your name</span></label>
+      <input class="f" id="nm" autocomplete="off">
+      <label class="f" for="ph"><span class="a">رقم الموبايل</span><span class="e">Mobile number</span></label>
+      <input class="f" id="ph" inputmode="tel" autocomplete="off" dir="ltr" placeholder="01x xxxx xxxx">
+      <div class="sum" id="sum"></div>
+      <div class="ctas" style="margin-top:16px"><button class="btn f" type="submit" style="width:100%"><span class="a">أكّد الحجز</span><span class="e">Confirm booking</span></button></div>
+    </form>
+    <div class="done"><div class="ok">✓</div><h3><span class="a">اتحجز ميعادك</span><span class="e">You're booked</span></h3><p id="dn" style="color:var(--soft)"></p><p class="note" style="font-size:13.5px;color:var(--soft)"><span class="a">ده نموذج، محدش هيستلم الحجز ده.</span><span class="e">This is a demo, so no one receives this booking.</span></p><button class="btn" type="button" id="again"><span class="a">احجز تاني</span><span class="e">Book again</span></button></div>
+  </div>
+</div></section>
+
+<section class="sec" id="find"><div class="in two">
+  <div>
+    <h2><span class="a">العنوان والمواعيد</span><span class="e">Address and hours</span></h2>
+    <div class="info">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><span class="a">١٢ شارع فوزي معاذ، سموحة، إسكندرية (عنوان تجريبي)</span><span class="e">12 Fawzy Moaz Street, Smouha, Alexandria (demo address)</span></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="a">السبت للخميس، من ٢ الضهر لـ ١٠ بالليل. الجمعة إجازة.</span><span class="e">Saturday to Thursday, 2 PM to 10 PM. Closed Fridays.</span></span></div>
+    </div>
+    <details><summary><span class="a">لازم أحجز قبلها بكام يوم؟</span><span class="e">How far ahead should I book?</span></summary><p><span class="a">تقدر تحجز لنفس اليوم لو فيه ميعاد فاضي.</span><span class="e">You can book the same day if a slot is open.</span></p></details>
+    <details><summary><span class="a">لو عايز ألغي أو أغير الميعاد؟</span><span class="e">What if I need to cancel or move it?</span></summary><p><span class="a">رسالة التأكيد فيها لينك تغير منه الميعاد أو تلغيه.</span><span class="e">The confirmation message has a link to move or cancel it.</span></p></details>
+  </div>
+  <div class="mmap" data-tip-ar="في الموقع الحقيقي، الزرار ده بيفتح مكان العيادة على خرائط جوجل على طول." data-tip-en="On the real site, this opens the clinic's exact spot in Google Maps."><div class="mz" style="transform-origin:35% 40%"><svg class="ms" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="250" fill="#f2efe9"/><g fill="#e5e1d8"><rect x="7" y="7" width="30.0" height="26" rx="3"/><rect x="43.0" y="7" width="30.0" height="26" rx="3"/><rect x="87" y="7" width="46" height="26" rx="3"/><rect x="147" y="7" width="46" height="26" rx="3"/><rect x="207" y="7" width="46" height="26" rx="3"/><rect x="267" y="7" width="46" height="26" rx="3"/><rect x="327" y="7" width="30.0" height="26" rx="3"/><rect x="363.0" y="7" width="30.0" height="26" rx="3"/><rect x="7" y="47" width="30.0" height="56" rx="3"/><rect x="43.0" y="47" width="30.0" height="56" rx="3"/><rect x="87" y="47" width="46" height="56" rx="3"/><rect x="147" y="47" width="46" height="56" rx="3"/><rect x="207" y="47" width="46" height="56" rx="3"/><rect x="267" y="47" width="46" height="56" rx="3"/><rect x="327" y="47" width="30.0" height="56" rx="3"/><rect x="363.0" y="47" width="30.0" height="56" rx="3"/><rect x="7" y="117" width="30.0" height="61" rx="3"/><rect x="43.0" y="117" width="30.0" height="61" rx="3"/><rect x="87" y="117" width="46" height="61" rx="3"/><rect x="147" y="117" width="46" height="61" rx="3"/><rect x="327" y="117" width="30.0" height="61" rx="3"/><rect x="363.0" y="117" width="30.0" height="61" rx="3"/><rect x="7" y="192" width="30.0" height="51" rx="3"/><rect x="43.0" y="192" width="30.0" height="51" rx="3"/><rect x="87" y="192" width="46" height="51" rx="3"/><rect x="147" y="192" width="46" height="51" rx="3"/><rect x="207" y="192" width="46" height="51" rx="3"/><rect x="267" y="192" width="46" height="51" rx="3"/><rect x="327" y="192" width="30.0" height="51" rx="3"/><rect x="363.0" y="192" width="30.0" height="51" rx="3"/></g><rect x="207" y="117" width="106" height="61" rx="6" fill="#cfe7c3"/><ellipse cx="262" cy="148" rx="26" ry="14" fill="#a8d1ee"/><path d="M140 110V250M260 185V250M140 0V40" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0 40H400M0 185H400" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M80 0V250M200 0V250M320 0V250" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-5 110H405" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-5 110H405" stroke="#f7d774" stroke-width="8" fill="none" stroke-linecap="round"/></svg><span class="lbl " style="left:80%;top:44%"><span class="a">شارع فوزي معاذ</span><span class="e">Fawzy Moaz Street</span></span><span class="lbl area" style="left:18%;top:80%"><span class="a">سموحة</span><span class="e">Smouha</span></span><span class="lbl " style="left:65%;top:60%"><span class="a">حديقة</span><span class="e">Park</span></span></div><div class="pin" style="left:35%;top:40%"><span class="pulse"></span><svg viewBox="0 0 34 44"><path d="M17 1C8.2 1 1 8 1 16.8 1 28.5 17 43 17 43s16-14.5 16-26.2C33 8 25.8 1 17 1z" fill="currentColor" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16.5" r="6" fill="#fff"/></svg></div><div class="pcard" style="left:35%;top:40%"><b><span class="a">عيادة الابتسامة</span><span class="e">Smile Dental</span></b><small><span class="a">شارع فوزي معاذ، سموحة</span><span class="e">Fawzy Moaz Street, Smouha</span></small></div><span class="demo"><span class="a">موقع تجريبي</span><span class="e">Demo location</span></span><div class="zoom"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="-">−</button></div><button type="button" class="gm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="a">افتح في خرائط جوجل</span><span class="e">Open in Google Maps</span></button></div>
+</div></section>
+
+<footer><div class="in"><span><span class="a">عيادة الابتسامة · نموذج تجريبي</span><span class="e">Smile Dental · demo</span></span><span><span class="a">الموقع من تصميم يحيى سالم</span><span class="e">Site by Yehia Salem</span></span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+var R=document.documentElement,K='ys-biz-lang2';
+function set(l){R.dataset.l=l;R.lang=l;R.dir=l=='en'?'ltr':'rtl';var b=document.getElementById('lang');if(b)b.textContent=l=='en'?'ع':'EN'}
+var s;try{s=localStorage.getItem(K)}catch(e){}set(location.hash=='#en'?'en':location.hash=='#ar'?'ar':(s||'en'));
+document.getElementById('lang').onclick=function(){var l=R.dataset.l=='en'?'ar':'en';set(l);try{localStorage.setItem(K,l)}catch(e){}};
+var t=document.getElementById('toast'),tm;
+window.say=function(ar,en){t.textContent=R.dataset.l=='en'?en:ar;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},3600)};
+window.en=function(){return R.dataset.l=='en'};
+document.querySelectorAll('[data-g]').forEach(function(g){g.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c||!g.contains(c))return;g.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');g.dispatchEvent(new Event('pick'))})});
+document.querySelectorAll('.mmap').forEach(function(m){var z=1,mz=m.querySelector('.mz');
+ m.querySelector('.zoom').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;z=Math.min(1.6,Math.max(1,z+0.3*b.dataset.z));mz.style.transform='scale('+z+')'});
+ m.querySelector('.gm').addEventListener('click',function(){say(m.dataset.tipAr,m.dataset.tipEn)})});
+})();
+
+(function(){
+var AR=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'],EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var ARM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],ENM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var SL=['2:00','3:00','4:30','6:00','7:30','9:00'];
+var days=[],d=new Date();while(days.length<5){d.setDate(d.getDate()+1);if(d.getDay()!=5)days.push(new Date(d))}
+var D=document.getElementById('days'),S=document.getElementById('slots');
+function lab(x){return en()?[EN[x.getDay()],x.getDate()+' '+ENM[x.getMonth()]]:[AR[x.getDay()],x.getDate()+' '+ARM[x.getMonth()]]}
+function build(){var di=[].indexOf.call(D.children,D.querySelector('.on'));if(di<0)di=0;
+ D.innerHTML=days.map(function(x,i){var l=lab(x);return '<button class="chip day'+(i==di?' on':'')+'" type="button"><span>'+l[0]+'</span><small>'+l[1]+'</small></button>'}).join('');
+ var si=[].indexOf.call(S.children,S.querySelector('.on'));if(si<0)si=4;
+ S.innerHTML=SL.map(function(s,i){var full=(i==1||i==3);return '<button class="chip'+(i==si?' on':'')+'" type="button"'+(full?' disabled style="opacity:.4;text-decoration:line-through;cursor:not-allowed"':'')+'>'+s+' '+(en()?'PM':'م')+'</button>'}).join('');sum()}
+function pick(){var di=[].indexOf.call(D.children,D.querySelector('.on')),s=S.querySelector('.on');var l=lab(days[di]);return {sv:document.getElementById('sv').selectedOptions[0].textContent.trim(),day:l[0]+' '+l[1],t:s?s.textContent:''}}
+function sum(){var p=pick();document.getElementById('sum').innerHTML=(en()?'<b>Your visit</b>':'<b>ميعادك</b>')+'<span></span>';document.getElementById('sum').lastChild.textContent=p.sv+' · '+p.day+' · '+p.t}
+D.addEventListener('pick',sum);S.addEventListener('pick',sum);document.getElementById('sv').addEventListener('change',sum);
+var sv=document.getElementById('sv');
+function opts(){var A=['كشف وتنظيف','حشو وعلاج عصب','تبييض','تقويم','أسنان الأطفال','زراعة أسنان','تركيبات وفينير','خلع ضرس العقل'],E=['Check-up and cleaning','Fillings and root canals','Whitening','Braces',"Children's dentistry",'Dental implants','Crowns and veneers','Wisdom tooth removal'];[].forEach.call(sv.options,function(o,i){o.textContent=en()?E[i]:A[i]})}
+opts();
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var n=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.replace(/\D/g,'');
+ if(!n){say('اكتب اسمك الأول.','Please add your name.');return}if(ph.length<10){say('اكتب رقم موبايل صحيح.','Please add a valid mobile number.');return}
+ var p=pick();document.getElementById('dn').textContent=(en()?'See you ':'مستنيينك ')+p.day+' '+p.t+'. '+(en()?'A confirmation would go to WhatsApp.':'هيوصلك تأكيد على الواتساب.');document.getElementById('panel').classList.add('sent')};
+document.getElementById('again').onclick=function(){document.getElementById('panel').classList.remove('sent')};
+document.getElementById('lang').addEventListener('click',function(){opts();build()});
+build();
+})();
+</script>
+</body>
+</html>

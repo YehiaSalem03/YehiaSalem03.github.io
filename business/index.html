@@ -16,8 +16,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Arabic-first websites, online ordering and booking, and internal systems for restaurants, cafés, clinics and local brands in Cairo and Alexandria.">
-<meta name="claude:search" content="A mock services page for a freelance web and app developer pitching local businesses in Egypt, Arabic first with an English toggle. A bold blue hero holds a tappable phone demo that switches between a sample restaurant ordering site, a clinic booking site and a bakery order form, followed by before and after, three sample sites, services by need, steps, questions and a contact section. Similar to a freelancer or agency landing page.">
+<meta name="description" content="Websites in Arabic and English, online ordering and booking, and internal systems for restaurants, cafés, clinics and local brands in Cairo and Alexandria.">
+<meta name="claude:search" content="A mock services page for a freelance web and app developer pitching local businesses in Egypt, in English, with bilingual Arabic and English sample sites. A bold blue hero holds a tappable phone demo that switches between a sample restaurant ordering site, a clinic booking site and a bakery order form, followed by before and after, three sample sites, services by need, steps, questions and a contact section. Similar to a freelancer or agency landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -51,14 +51,13 @@ nav .in{display:flex;align-items:center;gap:10px;min-height:62px}
 .logo .nm{display:flex;flex-direction:column;gap:2px;line-height:1.15}
 .logo .nm b{font:800 16.5px Alexandria,sans-serif}
 .logo .nm small{font-family:inherit;font-weight:500;font-size:12px;color:rgba(255,255,255,.68);white-space:nowrap}
-@media(max-width:860px){.mark{width:32px;height:32px;border-radius:8px}.logo{gap:8px}.logo .nm b{font-size:15px}.logo .nm small{font-size:11px}#lang{min-height:36px;min-width:44px;font-size:14px}}
+@media(max-width:860px){.mark{width:32px;height:32px;border-radius:8px}.logo{gap:8px}.logo .nm b{font-size:15px}.logo .nm small{font-size:11px}}
 @media(max-width:380px){.logo .nm b{font-size:14px}.logo .nm small{font-size:10.5px}}
 .links{display:flex;gap:22px;margin-inline-end:12px}
 .links a{text-decoration:none;opacity:.85;font-weight:500}
 .links a:hover{opacity:1}
-@media(max-width:860px){nav .in{flex-wrap:wrap;min-height:0;padding:8px 0;row-gap:2px}nav .in::after{content:"";order:2;flex-basis:100%;height:0}#lang{order:1}.links{order:3;gap:16px;margin-inline-end:auto;font-size:14.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.links::-webkit-scrollbar{display:none}nav .btn{order:4;min-height:36px;padding:0 14px;font-size:14px}html{scroll-padding-top:100px}}
+@media(max-width:860px){nav .in{flex-wrap:wrap;min-height:0;padding:8px 0;row-gap:2px}nav .in::after{content:"";order:2;flex-basis:100%;height:0}.links{order:3;gap:16px;margin-inline-end:auto;font-size:14.5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.links::-webkit-scrollbar{display:none}nav .btn{order:1;margin-inline-start:auto;min-height:36px;padding:0 14px;font-size:14px}html{scroll-padding-top:100px}}
 @media(max-width:380px){.links{gap:12px;font-size:13.5px}nav .btn{padding:0 11px;font-size:13.5px}}
-#lang{min-height:44px;min-width:52px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:none;color:#fff;font:700 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 /* hero */
 .hero{background:radial-gradient(120% 90% at 85% 10%,#123a52 0%,#171615 48%,#0d0c0b 100%);color:#fff;position:relative;padding-bottom:clamp(90px,12vw,150px);overflow:hidden}
@@ -312,106 +311,105 @@ footer .dev a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 <body>
 
 <nav><div class="in">
-  <a class="logo" href="#top"><img class="mark" src="img/ys-logo.png" alt="" width="40" height="40"><span class="nm"><b><span class="a">يحيى سالم</span><span class="e">Yehia Salem</span></b><small><span class="a">مطوّر مواقع وتطبيقات</span><span class="e">Web and app developer</span></small></span></a>
-  <div class="links"><a href="#work"><span class="a">نماذج</span><span class="e">Samples</span></a><a href="#packages"><span class="a">الخدمات</span><span class="e">Services</span></a><a href="#how"><span class="a">إزاي بنشتغل</span><span class="e">How it works</span></a></div>
-  <button id="lang" type="button" aria-label="Switch language">EN</button>
-  <a class="btn c" href="#contact"><span class="a">كلّمني</span><span class="e">Talk to me</span></a>
+  <a class="logo" href="#top"><img class="mark" src="img/ys-logo.png" alt="" width="40" height="40"><span class="nm"><b>Yehia Salem</b><small>Web and app developer</small></span></a>
+  <div class="links"><a href="#work">Samples</a><a href="#packages">Services</a><a href="#how">How it works</a></div>
+  <a class="btn c" href="#contact">Talk to me</a>
 </div></nav>
 
 <header class="band hero" id="top">
   <div class="in">
     <div>
-      <h1><span class="a">موقع باسم مكانك، والزبون <em>يطلب منك على طول</em></span><span class="e">A site with your name on it, where customers <em>order from you directly</em></span></h1>
-      <p class="lead"><span class="a">بعمل للمطاعم والكافيهات والعيادات والبراندات المحلية مواقع بالعربي، شكلها حلو على الموبايل، وكل طلب أو حجز يوصلك على السيستم بتاعك أو على الواتساب أو الاتنين.</span><span class="e">I build Arabic-first websites for restaurants, cafés, clinics and local brands. They look great on a phone, and every order or booking reaches you on your internal system, on WhatsApp, or both.</span></p>
+      <h1>A site with your name on it, where customers <em>order from you directly</em></h1>
+      <p class="lead">I build websites for restaurants, cafés, clinics and local brands that look great in both Arabic and English, on any phone. Every order or booking reaches you on your internal system, on WhatsApp, or both.</p>
       <div class="ctas">
-        <a class="btn c" href="https://wa.me/201154879501?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B9%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D9%83%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.4-.9-2.8-1.2-4.6-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><span class="a">ابعتلي على واتساب</span><span class="e">Message me on WhatsApp</span></a>
-        <a class="btn" href="#packages"><span class="a">شوف الخدمات</span><span class="e">See the services</span></a>
+        <a class="btn c" href="https://wa.me/201154879501?text=Hi%20Yehia%2C%20I%27d%20like%20to%20know%20about%20a%20website%20for%20my%20business" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.4-.9-2.8-1.2-4.6-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Message me on WhatsApp</a>
+        <a class="btn" href="#packages">See the services</a>
       </div>
       <ul class="facts">
-        <li><span class="a">عربي وإنجليزي</span><span class="e">Arabic and English</span></li>
-        <li><span class="a">الموقع والدومين باسمك</span><span class="e">Site and domain in your name</span></li>
-        <li><span class="a">أجيلك في القاهرة أو إسكندرية</span><span class="e">I visit you in Cairo or Alexandria</span></li>
+        <li>Arabic and English</li>
+        <li>Site and domain in your name</li>
+        <li>I visit you in Cairo or Alexandria</li>
       </ul>
     </div>
 
     <div class="stage">
-      <div class="float f1"><span class="dot">+</span><span><b><span class="a">طلب جديد</span><span class="e">New order</span></b><span class="a">٣ أصناف · استلام</span><span class="e">3 items · pickup</span></span></div>
-      <div class="float f2"><span class="dot">✓</span><span><b><span class="a">حجز جديد</span><span class="e">New booking</span></b><span class="a">الخميس ٧:٣٠ م</span><span class="e">Thursday 7:30 PM</span></span></div>
+      <div class="float f1"><span class="dot">+</span><span><b>New order</b>3 items · pickup</span></div>
+      <div class="float f2"><span class="dot">✓</span><span><b>New booking</b>Thursday 7:30 PM</span></div>
       <div class="phone"><div class="notch"></div><div class="scr">
 
         <div class="view r on" data-v="r">
-          <div class="vh"><strong><span class="a">مشويات الكورنيش</span><span class="e">Corniche Grill</span></strong><span><span class="a">مفتوح الآن · استلام أو توصيل</span><span class="e">Open now · pickup or delivery</span></span></div>
-          <div class="tabs" id="mtabs"><button type="button" class="on" data-c="g"><span class="a">مشويات</span><span class="e">Grills</span></button><button type="button" data-c="w"><span class="a">سندوتشات</span><span class="e">Sandwiches</span></button><button type="button" data-c="s"><span class="a">سلطات</span><span class="e">Salads</span></button><button type="button" data-c="d"><span class="a">مشروبات</span><span class="e">Drinks</span></button></div>
+          <div class="vh"><strong>Corniche Grill</strong><span>Open now · pickup or delivery</span></div>
+          <div class="tabs" id="mtabs"><button type="button" class="on" data-c="g">Grills</button><button type="button" data-c="w">Sandwiches</button><button type="button" data-c="s">Salads</button><button type="button" data-c="d">Drinks</button></div>
           <div class="dishes">
-            <div class="dish" data-c="g"><span class="pic" style="background-image:url(img/chicken.jpg)"></span><span><b><span class="a">نص فرخة مشوية</span><span class="e">Half grilled chicken</span></b><small><span class="a">مع رز وسلطة</span><span class="e">With rice and salad</span></small></span><span class="pr">190 <button class="add" type="button" data-p="190" data-q="1" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="g"><span class="pic" style="background-image:url(img/kofta.jpg)"></span><span><b><span class="a">ربع كيلو كفتة</span><span class="e">Kofta, 250 g</span></b><small><span class="a">مع عيش وطحينة</span><span class="e">With bread and tahini</span></small></span><span class="pr">210 <button class="add" type="button" data-p="210" data-q="1" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="g"><span class="pic" style="background-image:url(img/tawook.jpg)"></span><span><b><span class="a">شيش طاووق</span><span class="e">Shish tawook</span></b><small><span class="a">مع عيش وتومية</span><span class="e">With bread and garlic sauce</span></small></span><span class="pr">180 <button class="add" type="button" data-p="180" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="g"><span class="pic" style="background-image:url(img/lamb.jpg)"></span><span><b><span class="a">ريش ضاني</span><span class="e">Lamb chops</span></b><small><span class="a">٤ قطع مع خضار سوتيه</span><span class="e">4 pieces with sautéed vegetables</span></small></span><span class="pr">340 <button class="add" type="button" data-p="340" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="w" hidden><span class="pic" style="background-image:url(img/shawarma.jpg)"></span><span><b><span class="a">شاورما لحمة</span><span class="e">Beef shawarma wrap</span></b><small><span class="a">عيش صاج وطحينة</span><span class="e">Saj bread and tahini</span></small></span><span class="pr">95 <button class="add" type="button" data-p="95" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="w" hidden><span class="pic" style="background-image:url(img/wrap.jpg)"></span><span><b><span class="a">شاورما فراخ</span><span class="e">Chicken shawarma wrap</span></b><small><span class="a">عيش صاج وتومية</span><span class="e">Saj bread and garlic sauce</span></small></span><span class="pr">85 <button class="add" type="button" data-p="85" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="w" hidden><span class="pic" style="background-image:url(img/burger.jpg)"></span><span><b><span class="a">دبل تشيز برجر</span><span class="e">Double cheeseburger</span></b><small><span class="a">مع بطاطس</span><span class="e">With fries</span></small></span><span class="pr">145 <button class="add" type="button" data-p="145" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="w" hidden><span class="pic" style="background-image:url(img/kofta.jpg)"></span><span><b><span class="a">سندوتش كفتة</span><span class="e">Kofta sandwich</span></b><small><span class="a">عيش بلدي وطحينة</span><span class="e">Baladi bread and tahini</span></small></span><span class="pr">75 <button class="add" type="button" data-p="75" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="s" hidden><span class="pic" style="background-image:url(img/salad.jpg)"></span><span><b><span class="a">سلطة خضرا</span><span class="e">Green salad</span></b><small><span class="a">طازة كل يوم</span><span class="e">Fresh daily</span></small></span><span class="pr">45 <button class="add" type="button" data-p="45" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="s" hidden><span class="pic" style="background-image:url(img/hummus.jpg)"></span><span><b><span class="a">حمص بالطحينة</span><span class="e">Hummus</span></b><small><span class="a">بزيت الزيتون</span><span class="e">With olive oil</span></small></span><span class="pr">50 <button class="add" type="button" data-p="50" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="s" hidden><span class="pic" style="background-image:url(img/eggplant.jpg)"></span><span><b><span class="a">باذنجان مشوي بالطحينة</span><span class="e">Roasted eggplant dip</span></b><small><span class="a">على الفحم</span><span class="e">Charcoal roasted</span></small></span><span class="pr">55 <button class="add" type="button" data-p="55" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="s" hidden><span class="pic" style="background-image:url(img/tabbouleh.jpg)"></span><span><b><span class="a">تبولة</span><span class="e">Tabbouleh</span></b><small><span class="a">بقدونس وليمون</span><span class="e">Parsley and lemon</span></small></span><span class="pr">50 <button class="add" type="button" data-p="50" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="d" hidden><span class="pic" style="background-image:url(img/lemon.jpg)"></span><span><b><span class="a">ليمون بالنعناع</span><span class="e">Lemon mint</span></b><small><span class="a">فريش</span><span class="e">Fresh</span></small></span><span class="pr">45 <button class="add" type="button" data-p="45" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="d" hidden><span class="pic" style="background-image:url(img/mango.jpg)"></span><span><b><span class="a">عصير مانجا</span><span class="e">Mango juice</span></b><small><span class="a">فريش</span><span class="e">Fresh</span></small></span><span class="pr">55 <button class="add" type="button" data-p="55" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="d" hidden><span class="pic" style="background-image:url(img/orange.jpg)"></span><span><b><span class="a">عصير برتقان</span><span class="e">Orange juice</span></b><small><span class="a">فريش</span><span class="e">Fresh</span></small></span><span class="pr">50 <button class="add" type="button" data-p="50" data-q="0" aria-label="Add">+</button></span></div>
-            <div class="dish" data-c="d" hidden><span class="pic" style="background-image:url(img/cola.jpg)"></span><span><b><span class="a">كولا</span><span class="e">Cola</span></b><small><span class="a">كانز ساقع</span><span class="e">Chilled can</span></small></span><span class="pr">25 <button class="add" type="button" data-p="25" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="g"><span class="pic" style="background-image:url(img/chicken.jpg)"></span><span><b>Half grilled chicken</b><small>With rice and salad</small></span><span class="pr">190 <button class="add" type="button" data-p="190" data-q="1" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="g"><span class="pic" style="background-image:url(img/kofta.jpg)"></span><span><b>Kofta, 250 g</b><small>With bread and tahini</small></span><span class="pr">210 <button class="add" type="button" data-p="210" data-q="1" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="g"><span class="pic" style="background-image:url(img/tawook.jpg)"></span><span><b>Shish tawook</b><small>With bread and garlic sauce</small></span><span class="pr">180 <button class="add" type="button" data-p="180" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="g"><span class="pic" style="background-image:url(img/lamb.jpg)"></span><span><b>Lamb chops</b><small>4 pieces with sautéed vegetables</small></span><span class="pr">340 <button class="add" type="button" data-p="340" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="w" hidden><span class="pic" style="background-image:url(img/shawarma.jpg)"></span><span><b>Beef shawarma wrap</b><small>Saj bread and tahini</small></span><span class="pr">95 <button class="add" type="button" data-p="95" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="w" hidden><span class="pic" style="background-image:url(img/wrap.jpg)"></span><span><b>Chicken shawarma wrap</b><small>Saj bread and garlic sauce</small></span><span class="pr">85 <button class="add" type="button" data-p="85" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="w" hidden><span class="pic" style="background-image:url(img/burger.jpg)"></span><span><b>Double cheeseburger</b><small>With fries</small></span><span class="pr">145 <button class="add" type="button" data-p="145" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="w" hidden><span class="pic" style="background-image:url(img/kofta.jpg)"></span><span><b>Kofta sandwich</b><small>Baladi bread and tahini</small></span><span class="pr">75 <button class="add" type="button" data-p="75" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="s" hidden><span class="pic" style="background-image:url(img/salad.jpg)"></span><span><b>Green salad</b><small>Fresh daily</small></span><span class="pr">45 <button class="add" type="button" data-p="45" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="s" hidden><span class="pic" style="background-image:url(img/hummus.jpg)"></span><span><b>Hummus</b><small>With olive oil</small></span><span class="pr">50 <button class="add" type="button" data-p="50" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="s" hidden><span class="pic" style="background-image:url(img/eggplant.jpg)"></span><span><b>Roasted eggplant dip</b><small>Charcoal roasted</small></span><span class="pr">55 <button class="add" type="button" data-p="55" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="s" hidden><span class="pic" style="background-image:url(img/tabbouleh.jpg)"></span><span><b>Tabbouleh</b><small>Parsley and lemon</small></span><span class="pr">50 <button class="add" type="button" data-p="50" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="d" hidden><span class="pic" style="background-image:url(img/lemon.jpg)"></span><span><b>Lemon mint</b><small>Fresh</small></span><span class="pr">45 <button class="add" type="button" data-p="45" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="d" hidden><span class="pic" style="background-image:url(img/mango.jpg)"></span><span><b>Mango juice</b><small>Fresh</small></span><span class="pr">55 <button class="add" type="button" data-p="55" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="d" hidden><span class="pic" style="background-image:url(img/orange.jpg)"></span><span><b>Orange juice</b><small>Fresh</small></span><span class="pr">50 <button class="add" type="button" data-p="50" data-q="0" aria-label="Add">+</button></span></div>
+            <div class="dish" data-c="d" hidden><span class="pic" style="background-image:url(img/cola.jpg)"></span><span><b>Cola</b><small>Chilled can</small></span><span class="pr">25 <button class="add" type="button" data-p="25" data-q="0" aria-label="Add">+</button></span></div>
           </div>
-          <button class="cart" type="button" id="cart"><span><span class="a">اطلب على واتساب</span><span class="e">Order on WhatsApp</span></span><span id="tot"></span></button>
+          <button class="cart" type="button" id="cart"><span>Order on WhatsApp</span><span id="tot"></span></button>
         </div>
 
         <div class="view c" data-v="c">
-          <div class="vh"><strong><span class="a">قطن ستوديو</span><span class="e">Qotn Studio</span></strong><span><span class="a">كولكشن الشتا · توصيل في ٢ لـ ٤ أيام</span><span class="e">Winter collection · delivery in 2 to 4 days</span></span></div>
-          <div class="tabs" id="ctabs"><button type="button" class="on" data-c="h"><span class="a">هوديز</span><span class="e">Hoodies</span></button><button type="button" data-c="s"><span class="a">قمصان</span><span class="e">Shirts</span></button><button type="button" data-c="d"><span class="a">فساتين</span><span class="e">Dresses</span></button></div>
+          <div class="vh"><strong>Qotn Studio</strong><span>Winter collection · delivery in 2 to 4 days</span></div>
+          <div class="tabs" id="ctabs"><button type="button" class="on" data-c="h">Hoodies</button><button type="button" data-c="s">Shirts</button><button type="button" data-c="d">Dresses</button></div>
           <div class="cgrid">
-            <div class="cp" data-c="h"><img src="img/c-hoodie-black.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">هودي تقيل أسود</span><span class="e">Heavyweight hoodie</span></b><span class="cpr">849 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="849"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="h"><img src="img/c-hoodie-brown.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">هودي طوبي</span><span class="e">Rust hoodie</span></b><span class="cpr">749 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="749"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="h"><img src="img/c-hoodie-teal.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">هودي تركواز</span><span class="e">Teal hoodie</span></b><span class="cpr">799 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="799"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="h"><img src="img/c-knit-tan.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">بلوفر تريكو بيج</span><span class="e">Tan knit sweater</span></b><span class="cpr">899 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="899"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="s" hidden><img src="img/c-shirt-linen.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">قميص كتان</span><span class="e">Linen shirt</span></b><span class="cpr">699 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="699"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="s" hidden><img src="img/c-shirt-navy.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">قميص كاروهات</span><span class="e">Check shirt</span></b><span class="cpr">549 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="549"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="s" hidden><img src="img/c-shirt-red.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">قميص فلانيل</span><span class="e">Flannel shirt</span></b><span class="cpr">599 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="599"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="s" hidden><img src="img/c-overshirt.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">أوفر شيرت زيتي</span><span class="e">Utility overshirt</span></b><span class="cpr">899 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="899"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="d" hidden><img src="img/c-dress-orange.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">فستان كم منفوخ</span><span class="e">Puff-sleeve dress</span></b><span class="cpr">999 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="999"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="d" hidden><img src="img/c-dress-lace.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">فستان دانتيل</span><span class="e">Lace slip dress</span></b><span class="cpr">1,099 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="1099"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="d" hidden><img src="img/c-dress-midi.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">فستان ميدي أبيض</span><span class="e">White midi dress</span></b><span class="cpr">949 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="949"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
-            <div class="cp" data-c="d" hidden><img src="img/c-playsuit.jpg" alt="" loading="lazy" width="480" height="600"><b><span class="a">جمبسوت قصير</span><span class="e">Terry playsuit</span></b><span class="cpr">649 <i><span class="a">ج.م</span><span class="e">EGP</span></i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="649"><span class="a">+ أضف للشنطة</span><span class="e">+ Add to bag</span></button></div>
+            <div class="cp" data-c="h"><img src="img/c-hoodie-black.jpg" alt="" loading="lazy" width="480" height="600"><b>Heavyweight hoodie</b><span class="cpr">849 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="849">+ Add to bag</button></div>
+            <div class="cp" data-c="h"><img src="img/c-hoodie-brown.jpg" alt="" loading="lazy" width="480" height="600"><b>Rust hoodie</b><span class="cpr">749 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="749">+ Add to bag</button></div>
+            <div class="cp" data-c="h"><img src="img/c-hoodie-teal.jpg" alt="" loading="lazy" width="480" height="600"><b>Teal hoodie</b><span class="cpr">799 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="799">+ Add to bag</button></div>
+            <div class="cp" data-c="h"><img src="img/c-knit-tan.jpg" alt="" loading="lazy" width="480" height="600"><b>Tan knit sweater</b><span class="cpr">899 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="899">+ Add to bag</button></div>
+            <div class="cp" data-c="s" hidden><img src="img/c-shirt-linen.jpg" alt="" loading="lazy" width="480" height="600"><b>Linen shirt</b><span class="cpr">699 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="699">+ Add to bag</button></div>
+            <div class="cp" data-c="s" hidden><img src="img/c-shirt-navy.jpg" alt="" loading="lazy" width="480" height="600"><b>Check shirt</b><span class="cpr">549 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="549">+ Add to bag</button></div>
+            <div class="cp" data-c="s" hidden><img src="img/c-shirt-red.jpg" alt="" loading="lazy" width="480" height="600"><b>Flannel shirt</b><span class="cpr">599 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="599">+ Add to bag</button></div>
+            <div class="cp" data-c="s" hidden><img src="img/c-overshirt.jpg" alt="" loading="lazy" width="480" height="600"><b>Utility overshirt</b><span class="cpr">899 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="899">+ Add to bag</button></div>
+            <div class="cp" data-c="d" hidden><img src="img/c-dress-orange.jpg" alt="" loading="lazy" width="480" height="600"><b>Puff-sleeve dress</b><span class="cpr">999 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="999">+ Add to bag</button></div>
+            <div class="cp" data-c="d" hidden><img src="img/c-dress-lace.jpg" alt="" loading="lazy" width="480" height="600"><b>Lace slip dress</b><span class="cpr">1,099 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="1099">+ Add to bag</button></div>
+            <div class="cp" data-c="d" hidden><img src="img/c-dress-midi.jpg" alt="" loading="lazy" width="480" height="600"><b>White midi dress</b><span class="cpr">949 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="949">+ Add to bag</button></div>
+            <div class="cp" data-c="d" hidden><img src="img/c-playsuit.jpg" alt="" loading="lazy" width="480" height="600"><b>Terry playsuit</b><span class="cpr">649 <i>EGP</i></span><span class="czs"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></span><button class="cadd" type="button" data-p="649">+ Add to bag</button></div>
           </div>
-          <button class="cart" type="button" id="cbag"><span><span class="a">الشنطة · إتمام الطلب</span><span class="e">Bag · checkout</span></span><span id="ctot"></span></button>
+          <button class="cart" type="button" id="cbag"><span>Bag · checkout</span><span id="ctot"></span></button>
         </div>
 
         <div class="view k" data-v="k">
-          <div class="vh"><strong><span class="a">عيادة الابتسامة</span><span class="e">Smile Dental</span></strong><span><span class="a">احجز ميعادك في دقيقة</span><span class="e">Book in a minute</span></span></div>
-          <div class="svc"><b><span class="a">كشف وتنظيف أسنان</span><span class="e">Check-up and cleaning</span></b><small><span class="a">حوالي ٤٥ دقيقة</span><span class="e">About 45 minutes</span></small></div>
-          <div class="sec"><span class="a">اختار اليوم</span><span class="e">Pick a day</span></div>
-          <div class="days" data-g><button class="chip" type="button"><span class="a">الأربع</span><span class="e">Wed</span></button><button class="chip on" type="button"><span class="a">الخميس</span><span class="e">Thu</span></button><button class="chip" type="button"><span class="a">السبت</span><span class="e">Sat</span></button><button class="chip" type="button"><span class="a">الأحد</span><span class="e">Sun</span></button></div>
-          <div class="sec"><span class="a">اختار الساعة</span><span class="e">Pick a time</span></div>
+          <div class="vh"><strong>Smile Dental</strong><span>Book in a minute</span></div>
+          <div class="svc"><b>Check-up and cleaning</b><small>About 45 minutes</small></div>
+          <div class="sec">Pick a day</div>
+          <div class="days" data-g><button class="chip" type="button">Wed</button><button class="chip on" type="button">Thu</button><button class="chip" type="button">Sat</button><button class="chip" type="button">Sun</button></div>
+          <div class="sec">Pick a time</div>
           <div class="slots" data-g><button class="chip" type="button">5:00</button><button class="chip" type="button">6:00</button><button class="chip on" type="button">7:30</button><button class="chip" type="button">8:30</button><button class="chip" type="button">9:00</button></div>
-          <button class="go" type="button" data-t="k"><span class="a">أكّد الحجز</span><span class="e">Confirm booking</span></button>
+          <button class="go" type="button" data-t="k">Confirm booking</button>
         </div>
 
         <div class="view b" data-v="b">
-          <div class="vh"><strong><span class="a">سكّر بيتي</span><span class="e">Sugar Home</span></strong><span><span class="a">تورت بالطلب · استلام بعد يومين</span><span class="e">Cakes to order · ready in two days</span></span></div>
+          <div class="vh"><strong>Sugar Home</strong><span>Cakes to order · ready in two days</span></div>
           <img class="cake" src="img/cake.jpg" alt="">
-          <div class="sec"><span class="a">المقاس</span><span class="e">Size</span></div>
-          <div class="sizes" data-g data-price><button class="chip" type="button" data-p="450"><span class="a">٨ أفراد</span><span class="e">8 people</span></button><button class="chip on" type="button" data-p="650"><span class="a">١٢ فرد</span><span class="e">12 people</span></button><button class="chip" type="button" data-p="900"><span class="a">٢٠ فرد</span><span class="e">20 people</span></button></div>
-          <div class="sec"><span class="a">الطعم</span><span class="e">Flavour</span></div>
-          <div class="flv" data-g><button class="chip on" type="button"><span class="a">شوكولاتة</span><span class="e">Chocolate</span></button><button class="chip" type="button"><span class="a">فانيليا وفراولة</span><span class="e">Vanilla and strawberry</span></button><button class="chip" type="button"><span class="a">لوتس</span><span class="e">Lotus</span></button></div>
-          <button class="go" type="button" data-t="b"><span><span class="a">اطلب بعربون</span><span class="e">Order with a deposit</span></span><span id="cp">650</span></button>
+          <div class="sec">Size</div>
+          <div class="sizes" data-g data-price><button class="chip" type="button" data-p="450">8 people</button><button class="chip on" type="button" data-p="650">12 people</button><button class="chip" type="button" data-p="900">20 people</button></div>
+          <div class="sec">Flavour</div>
+          <div class="flv" data-g><button class="chip on" type="button">Chocolate</button><button class="chip" type="button">Vanilla and strawberry</button><button class="chip" type="button">Lotus</button></div>
+          <button class="go" type="button" data-t="b"><span>Order with a deposit</span><span id="cp">650</span></button>
         </div>
 
         <div class="toast" id="toast" role="status"></div>
       </div></div>
       <div class="switch" role="tablist" aria-label="Sample sites">
-        <button type="button" role="tab" class="on" data-s="r"><span class="a">مطعم</span><span class="e">Restaurant</span></button>
-        <button type="button" role="tab" data-s="c"><span class="a">ملابس</span><span class="e">Clothing</span></button>
-        <button type="button" role="tab" data-s="k"><span class="a">عيادة</span><span class="e">Clinic</span></button>
-        <button type="button" role="tab" data-s="b"><span class="a">حلويات</span><span class="e">Bakery</span></button>
+        <button type="button" role="tab" class="on" data-s="r">Restaurant</button>
+        <button type="button" role="tab" data-s="c">Clothing</button>
+        <button type="button" role="tab" data-s="k">Clinic</button>
+        <button type="button" role="tab" data-s="b">Bakery</button>
       </div>
-      <span class="hint"><span class="a">جرّب تدوس جوه الموبايل · نماذج تجريبية مش أماكن حقيقية</span><span class="e">Tap around inside the phone · samples, not real businesses</span></span>
+      <span class="hint">Tap around inside the phone · samples, not real businesses</span>
     </div>
   </div>
   <svg class="sky" viewBox="0 0 200 120" fill="#fff" aria-hidden="true"><path d="M20 120V70h14V58h10v12h20V46l8-8 8 8v24h22V52h10v-8h6v8h10v18h20V60h12v60Z"/><path d="M150 120V30l6-14 6 14v90Z"/></svg>
@@ -419,159 +417,155 @@ footer .dev a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </header>
 
 <section class="band"><div class="in">
-  <h2><span class="a">إيه اللي هيتغير في شغلك</span><span class="e">What changes for your business</span></h2>
-  <p class="lead"><span class="a">نفس الزباين، بس كل حاجة أسهل عليك وعليهم.</span><span class="e">Same customers, but everything gets easier for you and for them.</span></p>
+  <h2>What changes for your business</h2>
+  <p class="lead">Same customers, but everything gets easier for you and for them.</p>
   <div class="sc" id="sc">
     <div class="sctop">
-      <div class="scsw" id="scsw"><button type="button" data-m="b" class="on"><span class="a">الطريقة القديمة</span><span class="e">The old way</span></button><button type="button" data-m="a"><span class="a">مع موقعك</span><span class="e">With your site</span></button></div>
-      <button type="button" class="scre" id="scre"><span class="a">شغّل تاني</span><span class="e">Replay</span></button>
+      <div class="scsw" id="scsw"><button type="button" data-m="b" class="on">The old way</button><button type="button" data-m="a">With your site</button></div>
+      <button type="button" class="scre" id="scre">Replay</button>
     </div>
     <div class="sstage" id="stage">
       <div class="sphone" id="phone">
-        <div class="pbar"><span class="pav">C</span><div><b><span class="a">مشويات الكورنيش</span><span class="e">Corniche Grill</span></b><small id="psub"></small></div></div>
+        <div class="pbar"><span class="pav">C</span><div><b>Corniche Grill</b><small id="psub"></small></div></div>
         <div class="schat" id="chat"></div>
-        <div class="smenu" id="menu"><div class="mc" data-i="0"><img src="img/m-chicken.jpg" alt="" loading="lazy"><span><span class="a">نص فرخة مشوية</span><span class="e">Half grilled chicken</span></span><em>190</em><i class="plus">+</i></div><div class="mc" data-i="1"><img src="img/m-kofta.jpg" alt="" loading="lazy"><span><span class="a">ربع كيلو كفتة</span><span class="e">Kofta, 250 g</span></span><em>210</em><i class="plus">+</i></div><div class="mc" data-i="2"><img src="img/m-hummus.jpg" alt="" loading="lazy"><span><span class="a">حمص</span><span class="e">Hummus</span></span><em>50</em><i class="plus">+</i></div><button type="button" class="pgo" id="pgo" tabindex="-1"><span><span class="a">اطلب دلوقتي</span><span class="e">Order now</span></span><b id="ptot">0</b></button></div>
+        <div class="smenu" id="menu"><div class="mc" data-i="0"><img src="img/m-chicken.jpg" alt="" loading="lazy"><span>Half grilled chicken</span><em>190</em><i class="plus">+</i></div><div class="mc" data-i="1"><img src="img/m-kofta.jpg" alt="" loading="lazy"><span>Kofta, 250 g</span><em>210</em><i class="plus">+</i></div><div class="mc" data-i="2"><img src="img/m-hummus.jpg" alt="" loading="lazy"><span>Hummus</span><em>50</em><i class="plus">+</i></div><button type="button" class="pgo" id="pgo" tabindex="-1"><span>Order now</span><b id="ptot">0</b></button></div>
         <span class="stap" id="tap"></span>
       </div>
       <div class="sshop">
         <div class="spad" id="pad">
-          <div class="pring" id="pring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span><span class="a">الموبايل بيرن</span><span class="e">Phone ringing</span></span></div>
-          <b class="ptitle"><span class="a">طلبات النهارده</span><span class="e">Today's orders</span></b>
-          <ul id="padl"><li><span class="a">٢ شاورما + كولا، المندرة</span><span class="e">2 shawarma + cola, Mandara</span></li><li class="x"><span class="a">ريش ضاني... اتصل تاني؟</span><span class="e">Lamb chops... called back?</span></li></ul>
+          <div class="pring" id="pring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>Phone ringing</span></div>
+          <b class="ptitle">Today's orders</b>
+          <ul id="padl"><li>2 shawarma + cola, Mandara</li><li class="x">Lamb chops... called back?</li></ul>
         </div>
         <div class="sscr" id="scr">
-          <div class="sshd"><b><span class="a">شاشة المحل</span><span class="e">Shop screen</span></b><span class="slive"><i></i><span class="a">مباشر</span><span class="e">Live</span></span></div>
-          <div class="skpi"><div><small><span class="a">طلبات النهارده</span><span class="e">Orders today</span></small><b id="kc">23</b></div><div><small><span class="a">مبيعات النهارده</span><span class="e">Sales today</span></small><b id="ks">6,480</b></div></div>
+          <div class="sshd"><b>Shop screen</b><span class="slive"><i></i>Live</span></div>
+          <div class="skpi"><div><small>Orders today</small><b id="kc">23</b></div><div><small>Sales today</small><b id="ks">6,480</b></div></div>
           <ul id="scl"></ul>
         </div>
       </div>
-      <div class="sticket" id="ticket"><b>#1043</b><span><span class="a">نص فرخة، ربع كيلو كفتة، حمص</span><span class="e">Chicken, kofta, hummus</span></span></div>
+      <div class="sticket" id="ticket"><b>#1043</b><span>Chicken, kofta, hummus</span></div>
     </div>
     <div class="smeter">
       <div><b id="mt">0</b><span><span class="a" id="lmt">دقيقة تقريباً لحد ما الطلب يتسجل</span><span class="e">minutes, roughly, to place the order</span></span></div>
       <div><b id="mm">0</b><span><span class="a" id="lmm">رسالة رايحة جاية</span><span class="e">messages back and forth</span></span></div>
       <div><b id="mc">0</b><span><span class="a" id="lmc">مكالمات ملحقتش ترد عليها</span><span class="e">missed calls</span></span></div>
-      <div><b id="mw" class="w">&ndash;</b><span><span class="a">الطلب بيروح فين</span><span class="e">where the order lands</span></span></div>
+      <div><b id="mw" class="w">&ndash;</b><span>where the order lands</span></div>
     </div>
-    <p class="scnote"><span class="a">طلب واحد كمثال، والرسايل للتوضيح.</span><span class="e">One sample order, for illustration.</span></p>
+    <p class="scnote">One sample order, for illustration.</p>
   </div>
 </div></section>
 
 <section class="band tint" id="work"><div class="in">
-  <h2><span class="a">نماذج من شغلي</span><span class="e">Sample work</span></h2>
-  <p class="lead"><span class="a">نماذج تجريبية عملتها عشان توضح شكل الموقع اللي هتاخده. مش مواقع لعملاء حقيقيين.</span><span class="e">Demo sites I built to show what you'd get. They are not real client sites.</span></p>
+  <h2>Sample work</h2>
+  <p class="lead">Demo sites I built to show what you'd get. They are not real client sites.</p>
   <div class="grid3">
-    <div class="smp"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><a class="shot" href="samples/grill.html"><img src="img/m-platter.jpg" alt="" loading="lazy"><span class="pv"><span><b><span class="a">مشويات الكورنيش</span><span class="e">Corniche Grill</span></b><br><span class="a">منيو وطلب على الواتساب</span><span class="e">Menu and WhatsApp orders</span></span><span class="go3"><span class="a">افتح النموذج</span><span class="e">Open demo</span></span></span></a></div><h3><span class="a">مطعم مشويات</span><span class="e">Grill restaurant</span><span class="lbl"><span class="a">نموذج</span><span class="e">Demo</span></span></h3><p><span class="a">منيو بالصور، سلة، وطلب على الواتساب، وصفحة لصاحب المكان.</span><span class="e">Photo menu, cart, WhatsApp ordering and an owner page.</span></p></div>
-    <div class="smp"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><a class="shot" href="samples/clothing.html"><img src="img/c-tee-pack.jpg" alt="" loading="lazy" style="object-position:center 40%"><span class="pv"><span><b><span class="a">قطن ستوديو</span><span class="e">Qotn Studio</span></b><br><span class="a">متجر بالمقاسات والألوان</span><span class="e">A store with sizes and colours</span></span><span class="go3"><span class="a">افتح النموذج</span><span class="e">Open demo</span></span></span></a></div><h3><span class="a">براند ملابس</span><span class="e">Clothing brand</span><span class="lbl"><span class="a">نموذج</span><span class="e">Demo</span></span></h3><p><span class="a">٢٥ قطعة بالصور والمقاسات والألوان، وشنطة، وإتمام الطلب والدفع من الموقع نفسه.</span><span class="e">25 pieces with photos, sizes and colours, a bag, and a full checkout on the site.</span></p></div>
-    <div class="smp"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><a class="shot" href="samples/clinic.html"><img src="img/clinic.jpg" alt="" loading="lazy"><span class="pv"><span><b><span class="a">عيادة الابتسامة</span><span class="e">Smile Dental</span></b><br><span class="a">حجز ميعاد في دقيقة</span><span class="e">Booking in a minute</span></span><span class="go3"><span class="a">افتح النموذج</span><span class="e">Open demo</span></span></span></a></div><h3><span class="a">عيادة أسنان</span><span class="e">Dental clinic</span><span class="lbl"><span class="a">نموذج</span><span class="e">Demo</span></span></h3><p><span class="a">الخدمات، والمواعيد الفاضية، وحجز في دقيقة.</span><span class="e">Services, open times, and booking in a minute.</span></p></div>
-    <div class="smp"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><a class="shot" href="samples/bakery.html"><img src="img/cake.jpg" alt="" loading="lazy"><span class="pv"><span><b><span class="a">سكّر بيتي</span><span class="e">Sugar Home</span></b><br><span class="a">تصميم وطلب تورتة</span><span class="e">Design and order a cake</span></span><span class="go3"><span class="a">افتح النموذج</span><span class="e">Open demo</span></span></span></a></div><h3><span class="a">براند حلويات</span><span class="e">Bakery brand</span><span class="lbl"><span class="a">نموذج</span><span class="e">Demo</span></span></h3><p><span class="a">طلب تورتة بالمقاس والطعم والميعاد، ودفع عربون.</span><span class="e">Cake orders by size, flavour and date, with a deposit.</span></p></div>
+    <div class="smp"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><a class="shot" href="samples/grill.html"><img src="img/m-platter.jpg" alt="" loading="lazy"><span class="pv"><span><b>Corniche Grill</b><br>Menu and WhatsApp orders</span><span class="go3">Open demo</span></span></a></div><h3>Grill restaurant<span class="lbl">Demo</span></h3><p>Photo menu, cart, WhatsApp ordering and an owner page.</p></div>
+    <div class="smp"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><a class="shot" href="samples/clothing.html"><img src="img/c-tee-pack.jpg" alt="" loading="lazy" style="object-position:center 40%"><span class="pv"><span><b>Qotn Studio</b><br>A store with sizes and colours</span><span class="go3">Open demo</span></span></a></div><h3>Clothing brand<span class="lbl">Demo</span></h3><p>25 pieces with photos, sizes and colours, a bag, and a full checkout on the site.</p></div>
+    <div class="smp"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><a class="shot" href="samples/clinic.html"><img src="img/clinic.jpg" alt="" loading="lazy"><span class="pv"><span><b>Smile Dental</b><br>Booking in a minute</span><span class="go3">Open demo</span></span></a></div><h3>Dental clinic<span class="lbl">Demo</span></h3><p>Services, open times, and booking in a minute.</p></div>
+    <div class="smp"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><a class="shot" href="samples/bakery.html"><img src="img/cake.jpg" alt="" loading="lazy"><span class="pv"><span><b>Sugar Home</b><br>Design and order a cake</span><span class="go3">Open demo</span></span></a></div><h3>Bakery brand<span class="lbl">Demo</span></h3><p>Cake orders by size, flavour and date, with a deposit.</p></div>
   </div>
 </div></section>
 <section class="band" id="packages"><div class="in">
-  <h2><span class="a">اللي أقدر أعمله لك</span><span class="e">What I can build for you</span></h2>
-  <p class="lead"><span class="a">اختار اللي محتاجه، أو احكيلي عن شغلك وأنا أقولك ينفع إيه. كل حاجة بتتسعّر حسب احتياجك، وبتعرف التكلفة مكتوبة قبل ما نبدأ.</span><span class="e">Pick what you need, or tell me about your business and I'll suggest what fits. Everything is priced for what you need, and you get the cost in writing before we start.</span></p>
+  <h2>What I can build for you</h2>
+  <p class="lead">Pick what you need, or tell me about your business and I'll suggest what fits. Everything is priced for what you need, and you get the cost in writing before we start.</p>
   <div class="svcs">
     <div class="sv">
       <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
-      <h3><span class="a">موقع لمكانك</span><span class="e">A website for your business</span></h3>
-      <p><span class="a">مكانك على النت بالصور والعنوان والمواعيد والتليفون، ومربوط بجوجل مابس.</span><span class="e">Your business online with photos, address, hours and phone, linked to Google Maps.</span></p>
-      <span class="for"><span class="a">لأي مطعم أو عيادة أو محل</span><span class="e">For any restaurant, clinic or shop</span></span>
+      <h3>A website for your business</h3>
+      <p>Your business online with photos, address, hours and phone, linked to Google Maps.</p>
+      <span class="for">For any restaurant, clinic or shop</span>
     </div>
     <div class="sv">
       <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18M9 16l2 2 4-4"/></svg></span>
-      <h3><span class="a">طلبات وحجوزات أونلاين</span><span class="e">Online orders and bookings</span></h3>
-      <p><span class="a">منيو بالصور والطلب يوصلك على الواتساب، أو حجز يختار فيه الزبون اليوم والساعة بنفسه.</span><span class="e">A photo menu with orders sent to your WhatsApp, or bookings where customers pick the day and time.</span></p>
-      <span class="for"><span class="a">للمطاعم والكافيهات والعيادات والجيمات</span><span class="e">For restaurants, cafés, clinics and gyms</span></span>
+      <h3>Online orders and bookings</h3>
+      <p>A photo menu with orders sent to your WhatsApp, or bookings where customers pick the day and time.</p>
+      <span class="for">For restaurants, cafés, clinics and gyms</span>
     </div>
     <div class="sv hi">
-      <span class="tag"><span class="a">لإدارة شغلك من جوه</span><span class="e">To run your business</span></span>
+      <span class="tag">To run your business</span>
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
-      <h3><span class="a">أنظمة داخلية للشغل</span><span class="e">Internal business systems</span></h3>
-      <p><span class="a">نظام للمخزن والكاشير والفواتير وجداول الموظفين وتقارير المبيعات، بدل الكشاكيل وشيتات الإكسل.</span><span class="e">Systems for stock, cashier, invoices, staff schedules and sales reports, instead of notebooks and spreadsheets.</span></p>
-      <span class="for"><span class="a">للمحلات والمخازن والشركات الصغيرة</span><span class="e">For shops, warehouses and small companies</span></span>
+      <h3>Internal business systems</h3>
+      <p>Systems for stock, cashier, invoices, staff schedules and sales reports, instead of notebooks and spreadsheets.</p>
+      <span class="for">For shops, warehouses and small companies</span>
     </div>
     <div class="sv">
       <span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
-      <h3><span class="a">تطبيق موبايل</span><span class="e">A mobile app</span></h3>
-      <p><span class="a">تطبيق أندرويد وآيفون لزباينك، أو لفريقك يتابع منه الشغل.</span><span class="e">An Android and iPhone app for your customers, or for your team to follow the work.</span></p>
-      <span class="for"><span class="a">لما الموقع مش كفاية</span><span class="e">When a website isn't enough</span></span>
+      <h3>A mobile app</h3>
+      <p>An Android and iPhone app for your customers, or for your team to follow the work.</p>
+      <span class="for">When a website isn't enough</span>
     </div>
     <div class="sv wide">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M10 5.5a2 2 0 1 1 3 1.7c-.6.4-1 .9-1 1.6V9l8.3 6.2a1.5 1.5 0 0 1-.9 2.8H4.6a1.5 1.5 0 0 1-.9-2.8L12 9"/></svg></span>
       <div>
-        <h3><span class="a">متجر أونلاين لبراند الهدوم بتاعك</span><span class="e">An online store for your clothing brand</span></h3>
-        <p><span class="a">لو بتبيع على الإنستجرام والفيسبوك والرسايل، أعملك متجر بالصور والمقاسات والألوان، والزبون يطلب بنفسه من غير ما يسأل في الرسايل على كل قطعة.</span><span class="e">If you sell on Instagram, Facebook and DMs, I'll build you a store with photos, sizes and colours, so customers order by themselves instead of asking about every piece in your messages.</span></p>
-        <span class="for"><span class="a">لبراندات الهدوم المحلية اللي بتبيع أونلاين</span><span class="e">For local clothing brands already selling online</span></span>
-        <a class="try" href="samples/clothing.html"><span class="a">شوف نموذج متجر ملابس</span><span class="e">See a sample clothing store</span></a>
+        <h3>An online store for your clothing brand</h3>
+        <p>If you sell on Instagram, Facebook and DMs, I'll build you a store with photos, sizes and colours, so customers order by themselves instead of asking about every piece in your messages.</p>
+        <span class="for">For local clothing brands already selling online</span>
+        <a class="try" href="samples/clothing.html">See a sample clothing store</a>
       </div>
     </div>
   </div>
   <div class="custom">
-    <div><b><span class="a">عندك مشكلة في شغلك؟</span><span class="e">Have a problem in your business?</span></b><span><span class="a">كلمني ونفكر سوا إزاي أعمل لك حل تقني يريّحك منها، سواء في المخزن أو الطلبات أو الحسابات أو الموظفين.</span><span class="e">Message me and let's figure out what tech I can build to help, whether it's stock, orders, accounts or staff.</span></span></div>
-    <a class="btn c" href="https://wa.me/201154879501?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D9%83%D9%8A%D9%84%D9%83%20%D8%B9%D9%86%20%D8%B4%D8%BA%D9%84%D9%8A%20%D9%88%D9%86%D8%B4%D9%88%D9%81%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%8A%D9%86%D8%A7%D8%B3%D8%A8%D9%87" target="_blank" rel="noopener"><span class="a">احكيلي المشكلة</span><span class="e">Tell me the problem</span></a>
+    <div><b>Have a problem in your business?</b><span>Message me and let's figure out what tech I can build to help, whether it's stock, orders, accounts or staff.</span></div>
+    <a class="btn c" href="https://wa.me/201154879501?text=Hi%20Yehia%2C%20I%27d%20like%20to%20tell%20you%20about%20my%20business%20and%20find%20a%20system%20that%20fits%20it" target="_blank" rel="noopener">Tell me the problem</a>
   </div>
-  <p class="upk"><span class="a">وبعد ما الموقع أو النظام يشتغل، أقدر أتابعه معاك كل شهر: الاستضافة والتعديلات البسيطة.</span><span class="e">Once it's running, I can look after it monthly: hosting and small changes.</span></p>
+  <p class="upk">Once it's running, I can look after it monthly: hosting and small changes.</p>
 </div></section>
 
 
 <section class="band tint" id="how"><div class="in">
-  <h2><span class="a">الشغل بيمشي إزاي</span><span class="e">How it works</span></h2>
+  <h2>How it works</h2>
   <ol class="steps">
-    <li><h3><span class="a">نتكلم</span><span class="e">We talk</span></h3><p><span class="a">على الواتساب أو أجيلك المكان. تحكيلي الزباين بيطلبوا أو بيحجزوا إزاي دلوقتي.</span><span class="e">On WhatsApp or in person. You tell me how customers order or book today.</span></p></li>
-    <li><h3><span class="a">شكل مبدئي باسمك</span><span class="e">A first look with your name</span></h3><p><span class="a">أوريك صفحة بالمنيو أو الخدمات بتاعتك قبل ما تقرر.</span><span class="e">I show you a page with your own menu or services before you decide.</span></p></li>
-    <li><h3><span class="a">نبني ونراجع</span><span class="e">Build and review</span></h3><p><span class="a">بنتفق على السعر والميعاد، وبتشوف الموقع وهو بيتبني وتطلب أي تعديل.</span><span class="e">We agree on the price and date, and you see the site as it's built and ask for changes.</span></p></li>
-    <li><h3><span class="a">الموقع يشتغل</span><span class="e">Go live</span></h3><p><span class="a">بنطلقه على دومين باسمك، وأفضل معاك للتعديلات والمتابعة.</span><span class="e">We launch it on a domain in your name, and I stay on for changes and upkeep.</span></p></li>
+    <li><h3>We talk</h3><p>On WhatsApp or in person. You tell me how customers order or book today.</p></li>
+    <li><h3>A first look with your name</h3><p>I show you a page with your own menu or services before you decide.</p></li>
+    <li><h3>Build and review</h3><p>We agree on the price and date, and you see the site as it's built and ask for changes.</p></li>
+    <li><h3>Go live</h3><p>We launch it on a domain in your name, and I stay on for changes and upkeep.</p></li>
   </ol>
-  <div class="pay"><b><span class="a">الزبون يدفع زي ما تحب:</span><span class="e">Customers pay the way you like:</span></b><span><span class="a">كاش عند الاستلام</span><span class="e">Cash on delivery</span></span><span><span class="a">إنستاباي</span><span class="e">InstaPay</span></span><span><span class="a">فيزا وميزة</span><span class="e">Cards</span></span><span><span class="a">طلب على الواتساب</span><span class="e">WhatsApp order</span></span></div>
+  <div class="pay"><b>Customers pay the way you like:</b><span>Cash on delivery</span><span>InstaPay</span><span>Cards</span><span>WhatsApp order</span></div>
 </div></section>
 
 <section class="band about"><div class="in">
   <div>
-    <h2><span class="a">مين أنا</span><span class="e">About me</span></h2>
-    <p><span class="a">أنا يحيى سالم، مهندس كمبيوتر وبرمجة، خريج هندسة كمبيوتر من جامعة إسكندرية. بشتغل كل يوم على أنظمة كبيرة بتعتمد عليها شركات، وبقدملك نفس الدقة دي للبيزنس بتاعك.</span><span class="e">I'm Yehia Salem, a computer and software engineer with a computer engineering degree from Alexandria University. I work every day on large systems that companies rely on, and I can bring the same care to your business.</span></p>
-    <p><span class="a">بتتعامل معايا أنا على طول، من أول رسالة لحد ما الموقع يشتغل.</span><span class="e">You deal with me directly, from the first message until the site is live.</span></p>
+    <h2>About me</h2>
+    <p>I'm Yehia Salem, a computer and software engineer with a computer engineering degree from Alexandria University. I work every day on large systems that companies rely on, and I can bring the same care to your business.</p>
+    <p>You deal with me directly, from the first message until the site is live.</p>
   </div>
   <div class="why">
-    <div><i></i><span class="a">كلام بسيط من غير مصطلحات معقدة</span><span class="e">Plain talk, no confusing words</span></div>
-    <div><i></i><span class="a">الموقع ملكك</span><span class="e">The site is yours</span></div>
-    <div><i></i><span class="a">سعر واضح قبل ما نبدأ</span><span class="e">A clear price up front</span></div>
-    <div><i></i><span class="a">أقابلك في القاهرة أو إسكندرية</span><span class="e">I meet you in Cairo or Alexandria</span></div>
+    <div><i></i>Plain talk, no confusing words</div>
+    <div><i></i>The site is yours</div>
+    <div><i></i>A clear price up front</div>
+    <div><i></i>I meet you in Cairo or Alexandria</div>
   </div>
 </div></section>
 
 <section class="band"><div class="in" style="max-width:820px">
-  <h2><span class="a">أسئلة بتتسأل كتير</span><span class="e">Common questions</span></h2>
-  <details><summary><span class="a">لازم أفهم في التكنولوجيا؟</span><span class="e">Do I need to know anything technical?</span></summary><p><span class="a">لأ خالص. أنا بعمل كل حاجة، وبوريك إزاي تغيّر سعر أو صنف في دقيقة.</span><span class="e">Not at all. I handle everything and show you how to change a price or item in a minute.</span></p></details>
-  <details><summary><span class="a">هل ده بديل لتطبيقات التوصيل؟</span><span class="e">Does this replace the delivery apps?</span></summary><p><span class="a">مش لازم. كتير من الأماكن بتفضل على التطبيقات، والموقع بيخلي الزباين الدايمين يطلبوا منك مباشرة.</span><span class="e">It doesn't have to. Many places stay on the apps, and the site lets regulars order from you directly.</span></p></details>
-  <details><summary><span class="a">الموقع بياخد وقت قد إيه؟</span><span class="e">How long does it take?</span></summary><p><span class="a">حسب حجمه. بنتفق على ميعاد التسليم قبل ما نبدأ.</span><span class="e">It depends on the size. We agree on a delivery date before we start.</span></p></details>
-  <details><summary><span class="a">الموقع هيبقى ملكي؟</span><span class="e">Will I own the site?</span></summary><p><span class="a">أيوه. الدومين باسمك، ولو حبيت تنقله لحد تاني في أي وقت تقدر.</span><span class="e">Yes. The domain is in your name, and you can move it to someone else at any time.</span></p></details>
+  <h2>Common questions</h2>
+  <details><summary>Do I need to know anything technical?</summary><p>Not at all. I handle everything and show you how to change a price or item in a minute.</p></details>
+  <details><summary>Does this replace the delivery apps?</summary><p>It doesn't have to. Many places stay on the apps, and the site lets regulars order from you directly.</p></details>
+  <details><summary>How long does it take?</summary><p>It depends on the size. We agree on a delivery date before we start.</p></details>
+  <details><summary>Will I own the site?</summary><p>Yes. The domain is in your name, and you can move it to someone else at any time.</p></details>
 </div></section>
 
 <section class="band contact" id="contact"><div class="in">
-  <h2><span class="a">يلا نتكلم عن مكانك</span><span class="e">Let's talk about your business</span></h2>
-  <p class="lead"><span class="a">ابعتلي اسم المكان، وأقولك ممكن أعملك إيه وبكام.</span><span class="e">Send me your business name, and I'll tell you what I can build and what it costs.</span></p>
+  <h2>Let's talk about your business</h2>
+  <p class="lead">Send me your business name, and I'll tell you what I can build and what it costs.</p>
   <div class="cbox">
-    <a href="https://wa.me/201154879501?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%AD%D9%8A%D9%89%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B9%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D9%83%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener"><b><span class="a">واتساب</span><span class="e">WhatsApp</span></b><span class="ph">+20 115 487 9501</span><span class="go2"><span class="a">ابعتلي رسالة</span><span class="e">Send a message</span></span></a>
-    <a href="mailto:yehia.asalem@gmail.com"><b><span class="a">إيميل</span><span class="e">Email</span></b><span class="ph">yehia.asalem@gmail.com</span><span class="go2"><span class="a">ابعتلي إيميل</span><span class="e">Send an email</span></span></a>
+    <a href="https://wa.me/201154879501?text=Hi%20Yehia%2C%20I%27d%20like%20to%20know%20about%20a%20website%20for%20my%20business" target="_blank" rel="noopener"><b>WhatsApp</b><span class="ph">+20 115 487 9501</span><span class="go2">Send a message</span></a>
+    <a href="mailto:yehia.asalem@gmail.com"><b>Email</b><span class="ph">yehia.asalem@gmail.com</span><span class="go2">Send an email</span></a>
   </div>
 </div></section>
 
-<footer><span class="a">النماذج مواقع تجريبية مش أماكن حقيقية.</span><span class="e">The samples are demo sites, not real businesses.</span><p class="dev"><span class="a">شغال في التكنولوجيا؟ شوف شغلي التقني على</span><span class="e">Work in tech? See my technical work on</span> <a href="https://yehiasalem03.github.io/" target="_blank" rel="noopener"><span class="a">البورتفوليو</span><span class="e">my portfolio</span></a> <span class="a">و</span><span class="e">and</span> <a href="https://www.linkedin.com/in/yehia-salem-49b94a2aa" target="_blank" rel="noopener">LinkedIn</a>.</p></footer>
+<footer>The samples are demo sites, not real businesses.<p class="dev">Work in tech? See my technical work on <a href="https://yehiasalem03.github.io/" target="_blank" rel="noopener">my portfolio</a> and <a href="https://www.linkedin.com/in/yehia-salem-49b94a2aa" target="_blank" rel="noopener">LinkedIn</a>.</p></footer>
 
 <script>
 {
-  const r=document.documentElement,lb=document.getElementById('lang');
+  const r=document.documentElement;
   const en=()=>r.dataset.l==='en';
   const toast=document.getElementById('toast');let tt;
   const say=(ar,e)=>{toast.textContent=en()?e:ar;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600)};
   const adds=[...document.querySelectorAll('.add')],tot=document.getElementById('tot');
   const draw=()=>{let n=0,s=0;for(const b of adds){const q=+b.dataset.q;n+=q;s+=q*b.dataset.p}
     tot.textContent=n?(en()?`${n} items · ${s} EGP`:`${n} أصناف · ${s} ج`):(en()?'Cart is empty':'السلة فاضية')};
-  const set=l=>{r.dataset.l=l;r.lang=l;r.dir=l==='en'?'ltr':'rtl';lb.textContent=l==='en'?'ع':'EN';draw()};
-  let s0='en';try{s0=localStorage.getItem('ys-biz-lang2')||'en'}catch(e){}
-  if(location.hash==='#en')s0='en';if(location.hash==='#ar')s0='ar';
-  set(s0);
-  lb.addEventListener('click',()=>{const l=en()?'ar':'en';set(l);try{localStorage.setItem('ys-biz-lang2',l)}catch(e){}});
+  draw();
   for(const b of adds)b.addEventListener('click',()=>{b.dataset.q=+b.dataset.q+1;draw()});
   const mt=document.getElementById('mtabs');
   mt.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
@@ -601,12 +595,12 @@ footer .dev a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     if(!t.classList.contains('cadd')){for(const x of zs.children)x.classList.toggle('on',x===t);zs.classList.remove('ask');return}
     const z=zs.querySelector('.on');if(!z){zs.classList.add('ask');say('اختار المقاس الأول','Pick a size first');return}
     cn++;cs+=+t.dataset.p;cdraw();t.classList.add('got');setTimeout(()=>t.classList.remove('got'),600);
-    const nm=p.querySelector('b .a').textContent,ne=p.querySelector('b .e').textContent;
+    const nm='',ne=p.querySelector('b').textContent;
     say(`اتضافت للشنطة: ${nm} · مقاس ${z.textContent}`,`Added to your bag: ${ne}, size ${z.textContent}`)});
   document.getElementById('cbag').addEventListener('click',()=>{
     if(!cn){say('الشنطة فاضية. اختار مقاس وضيف قطعة.','Your bag is empty. Pick a size and add a piece.');return}
     say('في النموذج الكامل بتكمّل الطلب هنا: العنوان، وطريقة الدفع، ورقم الطلب.','In the full demo this opens checkout: address, payment and an order number.')});
-  lb.addEventListener('click',cdraw);cdraw();
+  cdraw();
 }
 
 {
